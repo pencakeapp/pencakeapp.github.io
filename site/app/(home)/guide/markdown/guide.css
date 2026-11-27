@@ -205,6 +205,69 @@
   margin: 19px 0;
 }
 
+/* ——— Ruby ———
+   The app sets the reading at half the base size on a ~17pt body; at
+   this card's 15px that is under 8px, so it gets a little more here.
+   A reading wider than its base keeps the base together and centered
+   (as the app pads it) instead of spreading 東 京 apart.
+   The reading needs ~4px more than the half-leading above the base.
+   Chrome lets it reach into the line above, so ruby lines keep the
+   card's even line pitch; only a card's first line, with no line above,
+   grows ~3.5px. Nothing overlaps.                                     */
+
+.pc-md-render ruby {
+  ruby-position: over;
+  ruby-align: center;
+}
+
+.pc-md-render rt {
+  font-size: 0.6em;
+  line-height: 1;
+  letter-spacing: 0;
+  ruby-align: center;
+}
+
+/* Ruby marks and short samples inside body copy */
+.pc-md-p .pc-md-sym {
+  white-space: nowrap;
+}
+
+.pc-md-sample {
+  color: var(--pc-ink);
+  white-space: nowrap;
+}
+
+/* A mark and the Korean particle after it (｜와, ｜《》가). keep-all
+   still allows a break after ｜ or 》, which would start the next line
+   with the particle alone; nowrap on the mark can't reach that gap.   */
+.pc-md-nobr {
+  white-space: nowrap;
+}
+
+/* A sentence that follows a demo card rather than leading into one */
+.pc-md-p-after {
+  margin-top: 17px;
+}
+
+.pc-md-note {
+  margin: 34px 0 0;
+}
+
+.pc-md-note p + p {
+  margin-top: 7px;
+}
+
+/* UI names (`앱 설정`) as quiet chips, like the FAQ */
+.pc-md-note code {
+  font-family: var(--pc-sans);
+  font-size: 0.9em;
+  padding: 1px 5px 2px;
+  background: rgba(55, 53, 47, 0.04);
+  border: 1px solid rgba(55, 53, 47, 0.1);
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
 /* ——— Colophon ——— */
 
 .pc-md-colophon {

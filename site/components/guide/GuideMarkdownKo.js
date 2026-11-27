@@ -6,10 +6,38 @@ import TopNav from "@/components/pc/TopNav";
 // Redesigned Korean Markdown guide — GuideMarkdownEn's layout with the
 // legacy Korean copy and examples verbatim (content/ko/guide-markdown.json).
 // Sections keep their legacy Notion block ids so #deep-links keep working.
+// Part IV (ruby) is new copy with no legacy page behind it, so its anchor
+// is the readable #ruby — other languages should use the same id.
 
 // Markdown marker, picked out in teal on the source side.
 function S({ children }) {
   return <b className="pc-md-sym">{children}</b>;
+}
+
+// Ruby as the app draws it: the reading set small above the base text.
+// <rp> keeps "漢字(한자)" readable where ruby isn't supported.
+function R({ base, ruby }) {
+  return (
+    <ruby>
+      {base}
+      <rp>(</rp>
+      <rt>{ruby}</rt>
+      <rp>)</rp>
+    </ruby>
+  );
+}
+
+// Ruby markup on the source side: ｜base《reading》 with the marks in teal.
+function RS({ base, ruby, bar = "｜" }) {
+  return (
+    <>
+      <S>{bar}</S>
+      {base}
+      <S>《</S>
+      {ruby}
+      <S>》</S>
+    </>
+  );
 }
 
 function Demo({ src, out, labels = false }) {
@@ -52,6 +80,12 @@ const PARTS = [
     numeral: "III",
     title: "구분선",
     sample: "-----",
+  },
+  {
+    id: "ruby",
+    numeral: "IV",
+    title: "루비",
+    sample: "｜漢字《한자》",
   },
 ];
 
@@ -368,6 +402,142 @@ export default function GuideMarkdownKo() {
               src={<S>-----</S>}
               out={<hr className="pc-md-hr" />}
             />
+          </div>
+        </section>
+
+        {/* ——— IV. 루비 ——— */}
+        <section className="pc-part" aria-label="루비">
+          <PartHead part={PARTS[3]} />
+          <div className="pc-md-list">
+            <h3 className="pc-md-sub">루비 달기</h3>
+            <p className="pc-md-p">
+              글자 위에 읽는 법이나 뜻을 작은 글씨로 덧붙일 수 있습니다. 이
+              작은 글씨를 루비라고 합니다. 세로 막대{" "}
+              <b className="pc-md-sym">｜</b> 뒤에 루비를 달 글자를 쓰고, 바로
+              이어서 <b className="pc-md-sym">《 》</b> 안에 위에 표시할
+              글씨를 씁니다.
+            </p>
+            <Demo
+              labels
+              src={
+                <>
+                  <RS base="漢字" ruby="한자" />를 공부합니다.{"\n"}
+                  <RS base="東京" ruby="とうきょう" />에서 보낸 사흘{"\n"}
+                  <RS base="New York" ruby="뉴욕" />의 겨울
+                </>
+              }
+              out={
+                <>
+                  <p>
+                    <R base="漢字" ruby="한자" />를 공부합니다.
+                  </p>
+                  <p>
+                    <R base="東京" ruby="とうきょう" />에서 보낸 사흘
+                  </p>
+                  <p>
+                    <R base="New York" ruby="뉴욕" />의 겨울
+                  </p>
+                </>
+              }
+            />
+            <p className="pc-md-p pc-md-p-after">
+              세로 막대는 전각{" "}
+              <span className="pc-md-nobr">
+                <b className="pc-md-sym">｜</b>와
+              </span>{" "}
+              반각{" "}
+              <b className="pc-md-sym">|</b> 모두 쓸 수 있습니다.
+            </p>
+
+            <h3 className="pc-md-sub">툴바로 입력하기</h3>
+            <p className="pc-md-p">
+              툴바의 서식 버튼 줄에서 <b className="pc-md-sym">⋯</b> 버튼을
+              누르면 루비 버튼이 나타납니다. 글자를 선택하고 루비 버튼을
+              누르면 선택한 글자가{" "}
+              <span className="pc-md-nobr">
+                <span className="pc-md-sample">｜漢字《》</span>처럼
+              </span>{" "}
+              바뀌고 커서가 <b className="pc-md-sym">《 》</b> 안으로
+              이동합니다. 위에 표시할 글씨만 입력하면 됩니다.
+            </p>
+            <p className="pc-md-p">
+              글자를 선택하지 않고 루비 버튼을 누르면{" "}
+              <span className="pc-md-nobr">
+                <span className="pc-md-sample">｜《》</span>가
+              </span>{" "}
+              입력되고, 커서가{" "}
+              <b className="pc-md-sym">｜</b> 바로 뒤에 놓입니다.
+            </p>
+
+            <h3 className="pc-md-sub">서식과 함께 쓰기</h3>
+            <p className="pc-md-p">
+              루비에 서식을 적용하려면 서식 기호로 루비 표기 전체를 감싸세요.
+              루비 표기 안에 쓴 서식 기호는 서식이 되지 않고 글자 그대로
+              보입니다.
+            </p>
+            <Demo
+              src={
+                <>
+                  <S>**</S>
+                  <RS base="漢字" ruby="한자" />
+                  <S>**</S>를 공부합니다.{"\n"}
+                  <S>==</S>
+                  <RS base="東京" ruby="とうきょう" />
+                  <S>==</S>에서 보낸 사흘
+                </>
+              }
+              out={
+                <>
+                  <p>
+                    <strong>
+                      <R base="漢字" ruby="한자" />
+                    </strong>
+                    를 공부합니다.
+                  </p>
+                  <p>
+                    <mark>
+                      <R base="東京" ruby="とうきょう" />
+                    </mark>
+                    에서 보낸 사흘
+                  </p>
+                </>
+              }
+            />
+
+            <h3 className="pc-md-sub">❌ 잘못된 사용 예</h3>
+            <p className="pc-md-p">
+              세로 막대를 생략하거나, <b className="pc-md-sym">｜</b> 바로
+              뒤 또는 <b className="pc-md-sym">《</b> 바로 앞에 공백이 있으면
+              루비로 표시되지 않습니다. 루비 표기는 한 줄 안에 써야 하며,
+              루비를 달 글자는 20자, 루비는 50자까지 쓸 수 있습니다.
+            </p>
+            <Demo
+              src={
+                <>
+                  漢字<S>《</S>한자<S>》</S> ❌{"\n"}
+                  <S>｜</S> 漢字<S>《</S>한자<S>》</S> ❌{"\n"}
+                  <S>｜</S>漢字 <S>《</S>한자<S>》</S> ❌
+                </>
+              }
+            />
+
+            <div className="pc-note pc-md-note">
+              <span className="pc-note-emoji" aria-hidden="true">
+                💡
+              </span>
+              <div>
+                <p>
+                  루비를 표시하고 싶지 않다면 <code>메인 메뉴</code> &gt;{" "}
+                  <code>앱 설정</code> &gt; <code>세부 설정</code>에서{" "}
+                  <code>루비 표시</code>를 끌 수 있습니다. 끄면 기호가 그대로
+                  보입니다.
+                </p>
+                <p>
+                  루비가 있는 글은 줄 간격을 ‘좁게’로 설정해도 읽기 모드에서
+                  ‘넓게’로 표시됩니다.
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 
