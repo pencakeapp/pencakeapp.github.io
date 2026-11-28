@@ -278,6 +278,14 @@
   transform-origin: 50% 80%;
 }
 
+/* A quiet aside on the demo card right above it */
+.pc-md-caption {
+  margin: 8px 0 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--pc-ink-45);
+}
+
 /* A sentence that follows a demo card rather than leading into one */
 .pc-md-p-after {
   margin-top: 17px;

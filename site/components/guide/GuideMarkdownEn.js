@@ -454,6 +454,11 @@ export default function GuideMarkdownEn() {
                 </>
               }
             />
+            <p className="pc-md-caption">
+              Ruby is widely used in Japanese text, so 漢字 is given its
+              Japanese reading here. In Chinese it’s read hànzì, and in Korean,
+              hanja.
+            </p>
             <p className="pc-md-p pc-md-p-after">
               The vertical bar can be either full-width{" "}
               <b className="pc-md-sym">｜</b> or half-width{" "}
