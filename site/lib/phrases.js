@@ -1,6 +1,6 @@
-// Japanese copy marks phrase boundaries with "|"; phrases() renders each one
-// as <wbr>, the only places a keep-all Japanese line may wrap (home.css,
-// :lang(ja)). plain() strips the marks for places that don't wrap, such as
+// Japanese and Traditional Chinese copy marks phrase boundaries with "|";
+// phrases() renders each one as <wbr>, the only places a keep-all line may
+// wrap there (home.css, :lang(ja) and :lang(zh-TW)). plain() strips the marks for places that don't wrap, such as
 // aria-labels, table-of-contents labels and document.title.
 export function phrases(text) {
   return text.split("|").flatMap((seg, i) => (i ? [<wbr key={i} />, seg] : [seg]));

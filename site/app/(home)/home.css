@@ -19,11 +19,12 @@
   --pc-band: #fcfdff;
   --pc-cream: #faf8f4;
   /* Serif stack. "Source Serif Pro" (Latin) is a webfont loaded by the
-     (home)/(ko)/(ja) layouts; the Latin system serifs after it are fallbacks
-     while it loads or where it isn't loaded. Hangul never resolves in the
-     Latin faces, so it falls through to "Noto Serif KR" (webfont on the
-     Korean pages) and then the local Korean fallbacks. The Japanese pages
-     swap in their own stack (see .pc-body:lang(ja) below).
+     (home)/(ko)/(ja)/(zh-tw) layouts; the Latin system serifs after it are
+     fallbacks while it loads or where it isn't loaded. Hangul never resolves
+     in the Latin faces, so it falls through to "Noto Serif KR" (webfont on
+     the Korean pages) and then the local Korean fallbacks. The Japanese and
+     Taiwan pages swap in their own stacks (see .pc-body:lang(ja) and
+     .pc-body:lang(zh-TW) below).
 
      To revert to the original system-font serif (no webfont), remove
      "Source Serif Pro" here and stop loading EN_SERIF_FONT_CSS in the
@@ -59,18 +60,22 @@ a {
   word-break: keep-all;
 }
 
-/* Hangul and kana/kanji fill their em box far more than the Latin serif
-   does, so the big display headings read cramped at the Latin line-heights.
-   Give the two serif display sizes one extra step on the CJK pages. */
+/* Hangul, kana and Han characters fill their em box far more than the Latin
+   serif does, so the big display headings read cramped at the Latin
+   line-heights. Give the two serif display sizes one extra step on the CJK
+   pages. */
 .pc-body:lang(ko) .pc-hero h1,
-.pc-body:lang(ja) .pc-hero h1 {
+.pc-body:lang(ja) .pc-hero h1,
+.pc-body:lang(zh-TW) .pc-hero h1 {
   line-height: 1.65;
 }
 
 .pc-body:lang(ko) .pc-section h2,
 .pc-body:lang(ko) .pc-cta h2,
 .pc-body:lang(ja) .pc-section h2,
-.pc-body:lang(ja) .pc-cta h2 {
+.pc-body:lang(ja) .pc-cta h2,
+.pc-body:lang(zh-TW) .pc-section h2,
+.pc-body:lang(zh-TW) .pc-cta h2 {
   line-height: 1.7;
 }
 
@@ -91,14 +96,37 @@ a {
   line-break: strict;
 }
 
-/* Japanese runs have no spaces, so headings and the short centered lines
-   would otherwise wrap mid-word. They break only at punctuation and at the
-   <wbr> phrase boundaries written into the copy — keep every phrase
-   shorter than the narrowest line. overflow-wrap is only the safety net
-   (it would break anywhere, even before "。"), so a run still wraps
-   instead of overflowing. Running text — answers, reviews, and the long
-   FAQ questions — keeps ordinary Japanese wrapping, where kinsoku holds. */
+/* Traditional Chinese (Taiwan): the serif falls through to Noto Serif TC
+   (webfont on the Taiwan pages) and the Traditional Chinese Ming faces —
+   never to the Korean or Japanese serifs, whose Han glyphs take Korean or
+   Japanese forms and whose full-width "，" "。" sit low in the em box
+   rather than centered, as Taiwan sets them. The sans stack names the Traditional
+   Chinese system faces so Windows doesn't pick a Simplified or Japanese
+   fallback. */
+.pc-body:lang(zh-TW) {
+  --pc-serif:
+    "Source Serif Pro", "Iowan Old Style", "Palatino Linotype", Palatino,
+    Georgia, "Times New Roman", "Noto Serif TC", "Songti TC", PMingLiU,
+    "Noto Serif CJK TC", serif;
+  --pc-sans:
+    ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", Helvetica,
+    "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji",
+    "Segoe UI Symbol";
+  line-break: strict;
+}
+
+/* Japanese and Chinese runs have no spaces, so headings and the short
+   centered lines would otherwise wrap mid-word. They break only at
+   punctuation, spaces and the <wbr> phrase boundaries written into the
+   copy — keep every phrase shorter than the narrowest line. overflow-wrap
+   is only the safety net (it would break anywhere, even before "。"), so a
+   run still wraps instead of overflowing. Running text — answers, reviews,
+   and the long FAQ questions — keeps ordinary wrapping, where kinsoku
+   holds. */
 .pc-body:lang(ja)
+  :is(h1, h2, h3, .pc-hero-sub, .pc-lead, .pc-rating, .pc-cta-sub, .pc-feature p, .pc-finenote),
+.pc-body:lang(zh-TW)
   :is(h1, h2, h3, .pc-hero-sub, .pc-lead, .pc-rating, .pc-cta-sub, .pc-feature p, .pc-finenote) {
   word-break: keep-all;
   overflow-wrap: anywhere;
@@ -106,7 +134,8 @@ a {
 
 /* summary adds one type selector, so this outranks the keep-all rule
    above — (0,3,2) vs (0,3,1) — whatever order the two end up in. */
-.pc-body:lang(ja) .pc-faq-item summary h3 {
+.pc-body:lang(ja) .pc-faq-item summary h3,
+.pc-body:lang(zh-TW) .pc-faq-item summary h3 {
   word-break: normal;
   overflow-wrap: normal;
 }
@@ -117,6 +146,11 @@ a {
 .pc-ja-punct {
   font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", YuMincho,
     "Noto Serif CJK JP", serif;
+}
+
+/* Same for Taiwan Chinese, which centers "……" and "——" in the em box. */
+.pc-zh-punct {
+  font-family: "Noto Serif TC", "Songti TC", PMingLiU, "Noto Serif CJK TC", serif;
 }
 
 /* ——— Hero ——— */

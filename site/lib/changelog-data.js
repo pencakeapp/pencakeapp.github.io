@@ -1,7 +1,7 @@
 // Desktop changelog data — moved from the legacy /assets/js/changelog-desktop.js.
 // Add a new entry at the top of `logs` for each desktop release.
-// "|" marks a Japanese phrase break (lib/phrases.js): a <wbr> in the page
-// heading, dropped from document.title.
+// "|" marks a Japanese or Traditional Chinese phrase break (lib/phrases.js):
+// a <wbr> in the page heading, dropped from document.title.
 export const updateHistoryTitle = {
   ko: "PC 버전 업데이트 기록",
   en: "Desktop Changelog",
@@ -12,7 +12,7 @@ export const updateHistoryTitle = {
   fr: "Journal des modifications (ordinateur)",
   id: "Catatan Perubahan Desktop",
   "zh-hans": "PC版更新记录",
-  "zh-hant": "PC版更新紀錄",
+  "zh-hant": "PC版|更新紀錄",
 };
 
 export const newFeaturesTitle = {

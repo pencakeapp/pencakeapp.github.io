@@ -9,7 +9,7 @@ import {
   newFeaturesTitle,
   othersTitle,
 } from "@/lib/changelog-data";
-import { JA_SERIF_FONT_CSS, KO_SERIF_FONT_CSS } from "@/lib/fonts";
+import { JA_SERIF_FONT_CSS, KO_SERIF_FONT_CSS, ZH_TW_SERIF_FONT_CSS } from "@/lib/fonts";
 import { langPrefix } from "@/lib/langs";
 import { phrases, plain } from "@/lib/phrases";
 
@@ -136,15 +136,18 @@ export default function ChangelogApp() {
   return (
     <>
       <TopNav home={homeHref(lang)} />
-      {/* This page is shared by every language (?lang=), so the Korean and
-          Japanese serif webfonts are only pulled in when that language is
-          selected. `precedence` lets React hoist the client-rendered link
-          to <head>. */}
+      {/* This page is shared by every language (?lang=), so the Korean,
+          Japanese and Traditional Chinese serif webfonts are only pulled in
+          when that language is selected. `precedence` lets React hoist the
+          client-rendered link to <head>. */}
       {lang === "ko" && (
         <link rel="stylesheet" precedence="pc-fonts" href={KO_SERIF_FONT_CSS} />
       )}
       {lang === "ja" && (
         <link rel="stylesheet" precedence="pc-fonts" href={JA_SERIF_FONT_CSS} />
+      )}
+      {lang === "zh-hant" && (
+        <link rel="stylesheet" precedence="pc-fonts" href={ZH_TW_SERIF_FONT_CSS} />
       )}
       <main>
         {/* ——— Title ——— */}

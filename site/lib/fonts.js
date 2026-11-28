@@ -20,3 +20,9 @@ export const KO_SERIF_FONT_CSS =
 // glyphs follow Korean forms.
 export const JA_SERIF_FONT_CSS =
   "https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&display=swap";
+
+// Traditional Chinese serif — Noto Serif TC (used for Han characters on the
+// Taiwan pages). Its glyphs follow the Taiwan standard forms and set the
+// full-width punctuation centered in the em box, as Taiwan typesetting does.
+export const ZH_TW_SERIF_FONT_CSS =
+  "https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&display=swap";
