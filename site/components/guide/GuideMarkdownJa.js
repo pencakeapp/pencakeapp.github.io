@@ -45,6 +45,17 @@ function RS({ base, ruby, bar = "｜" }) {
   );
 }
 
+// The app's ruby button, drawn the way the app draws it: a small ア over
+// 亜. Decorative: the words beside it name it.
+function RubyButton() {
+  return (
+    <span className="pc-md-rbtn" aria-hidden="true">
+      <span className="pc-md-rbtn-rt">ア</span>
+      <span className="pc-md-rbtn-rb">亜</span>
+    </span>
+  );
+}
+
 function Demo({ src, out, labels = false }) {
   return (
     <figure className={"pc-md-demo" + (out ? "" : " pc-md-demo-solo")}>
@@ -445,7 +456,7 @@ export default function GuideMarkdownJa() {
 
             <h3 className="pc-md-sub">ツールバーで入力する</h3>
             <p className="pc-md-p">
-              ツールバーの<span className="pc-md-nobr">B・I・U</span>が並ぶ列で、右端の<b className="pc-md-sym">⋯</b>ボタンをタップすると、ルビボタンが表示されます。文字を選択してルビボタンをタップすると、選択した文字が<span className="pc-md-sample">｜漢字《》</span>に変わり、カーソルが<b className="pc-md-sym">《 》</b>の中に移動します。あとはルビを入力するだけです。
+              ツールバーの<span className="pc-md-nobr">B・I・U</span>が並ぶ列で、右端の<b className="pc-md-sym">⋯</b>ボタンをタップすると、ルビ<span className="pc-md-nobr">ボタン<RubyButton />が</span>表示されます。文字を選択してルビボタンをタップすると、選択した文字が<span className="pc-md-sample">｜漢字《》</span>に変わり、カーソルが<b className="pc-md-sym">《 》</b>の中に移動します。あとはルビを入力するだけです。
             </p>
             <p className="pc-md-p">
               文字を選択せずにルビボタンをタップすると、<span className="pc-md-sample">｜《》</span>が入力され、カーソルが<b className="pc-md-sym">｜</b>のすぐ後ろに置かれます。

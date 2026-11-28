@@ -43,6 +43,17 @@ function RS({ base, ruby, bar = "｜" }) {
   );
 }
 
+// The app's ruby button, drawn the way the app draws it: a small "abc"
+// over an "A" set a little wide. Decorative: the words beside it name it.
+function RubyButton() {
+  return (
+    <span className="pc-md-rbtn" aria-hidden="true">
+      <span className="pc-md-rbtn-rt">abc</span>
+      <span className="pc-md-rbtn-rb pc-md-rbtn-wide">A</span>
+    </span>
+  );
+}
+
 function Demo({ src, out, labels = false }) {
   return (
     <figure className={"pc-md-demo" + (out ? "" : " pc-md-demo-solo")}>
@@ -453,7 +464,12 @@ export default function GuideMarkdownEn() {
             <p className="pc-md-p">
               In the toolbar row with B, I and U, tap the{" "}
               <b className="pc-md-sym">⋯</b> button at the right end to bring
-              up the ruby button. Select some text and tap the ruby button:
+              up the ruby{" "}
+              <span className="pc-md-nobr">
+                button
+                <RubyButton />.
+              </span>{" "}
+              Select some text and tap the ruby button:
               the selection becomes{" "}
               <span className="pc-md-sample">｜漢字《》</span> and the
               cursor moves inside <b className="pc-md-sym">《 》</b>, so all

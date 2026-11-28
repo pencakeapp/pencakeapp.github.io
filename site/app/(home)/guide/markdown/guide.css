@@ -245,6 +245,39 @@
   white-space: nowrap;
 }
 
+/* The app's ruby button beside its name: a small abc over A (ア over 亜
+   in Japanese), in the bold serif and the teal of the ⋯ before it. An
+   inline-block's baseline is its last line's, the base letter's, so it
+   sits on the text baseline; the tight line boxes keep it within the
+   paragraph's line, so the line doesn't grow.                         */
+.pc-md-rbtn {
+  display: inline-block;
+  margin: 0 2px 0 3px;
+  font-family: var(--pc-serif);
+  font-weight: 700;
+  color: var(--pc-teal-ink);
+  text-align: center;
+  letter-spacing: 0;
+}
+
+.pc-md-rbtn-rt {
+  display: block;
+  font-size: 6.5px;
+  line-height: 6px;
+}
+
+.pc-md-rbtn-rb {
+  display: block;
+  font-size: 14px;
+  line-height: 12px;
+}
+
+/* The app sets its A at 110% width and 90% height */
+.pc-md-rbtn-wide {
+  transform: scale(1.1, 0.9);
+  transform-origin: 50% 80%;
+}
+
 /* A sentence that follows a demo card rather than leading into one */
 .pc-md-p-after {
   margin-top: 17px;

@@ -40,6 +40,17 @@ function RS({ base, ruby, bar = "｜" }) {
   );
 }
 
+// The app's ruby button, drawn the way the app draws it: a small "abc"
+// over an "A" set a little wide. Decorative: the words beside it name it.
+function RubyButton() {
+  return (
+    <span className="pc-md-rbtn" aria-hidden="true">
+      <span className="pc-md-rbtn-rt">abc</span>
+      <span className="pc-md-rbtn-rb pc-md-rbtn-wide">A</span>
+    </span>
+  );
+}
+
 function Demo({ src, out, labels = false }) {
   return (
     <figure className={"pc-md-demo" + (out ? "" : " pc-md-demo-solo")}>
@@ -452,7 +463,11 @@ export default function GuideMarkdownKo() {
             <h3 className="pc-md-sub">툴바로 입력하기</h3>
             <p className="pc-md-p">
               툴바의 <span className="pc-md-nobr">B·I·U</span> 버튼 줄에서 맨
-              오른쪽 <b className="pc-md-sym">⋯</b> 버튼을 누르면 루비 버튼이
+              오른쪽 <b className="pc-md-sym">⋯</b> 버튼을 누르면 루비{" "}
+              <span className="pc-md-nobr">
+                버튼
+                <RubyButton />이
+              </span>{" "}
               나타납니다. 글자를 선택하고 루비 버튼을
               누르면 선택한 글자가{" "}
               <span className="pc-md-nobr">
