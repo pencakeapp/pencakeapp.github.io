@@ -308,7 +308,7 @@ const SECTIONS = [
   {
     id: "9e834c1d517040bfac35279cbafbbbd9",
     numeral: "V",
-    title: "未來開發",
+    title: "開發計畫",
     items: [
       {
         id: "d3100075830a44dfa0fbd324467a2bde",
@@ -372,7 +372,7 @@ export default function FaqZhTw() {
           <h1>常見問題</h1>
           <p className="pc-hero-sub">
             從文章的<wbr />隱私、<wbr />使用方式，<wbr />到高級版<wbr />與同步。
-            <wbr />由打造&nbsp;PenCake&nbsp;的我們，<wbr />親自為你解答。
+            <wbr />由&nbsp;PenCake&nbsp;開發團隊<wbr />親自為你解答。
           </p>
         </header>
 

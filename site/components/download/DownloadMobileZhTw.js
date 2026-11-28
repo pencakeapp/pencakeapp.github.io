@@ -50,10 +50,10 @@ export default function DownloadMobileZhTw() {
           <Kicker>下載</Kicker>
           <h1>PenCake 行動版</h1>
           <p className="pc-hero-sub">
-            用極簡的設計，<wbr />專注於你的故事。<wbr />靈感來了，<wbr />就把它寫下來。
+            在極簡的畫面裡，<wbr />專注於你的故事。<wbr />靈感來了，<wbr />就把它寫下來。
           </p>
           <StoreButtons />
-          <p className="pc-platforms">支援 iOS / Android · 可同步</p>
+          <p className="pc-platforms">支援 iOS / Android · 支援同步</p>
           <aside className="pc-qr-card">
             <img
               src="/assets/images/pencake_qr_download_mobile_zh-tw.svg"

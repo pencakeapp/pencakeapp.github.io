@@ -106,10 +106,10 @@ export default function PrivacyZhTw() {
           <PartHead section={SECTIONS[2]} />
           <div className="pc-prose">
             <p>
-              PenCake 為了透過使用者現況分析與產品功能使用分析來改善產品，使用 Google 提供的 <a href="https://firebase.google.com/docs/analytics">Firebase Analytics</a>。此外，為了分析 App 異常終止的情況，使用 <a href="https://firebase.google.com/docs/crashlytics">Firebase Crashlytics</a>。並為了產品的遠端設定，使用 <a href="https://firebase.google.com/docs/remote-config">Firebase Remote Config</a>。這些服務會收集與使用者身分無關的匿名化產品使用資訊。這些資訊不會用於前述目的以外的任何其他用途。例如，我們不會將收集到的資訊用於目標式廣告，也不會將其提供作此用途。
+              PenCake 為了透過使用者現況分析與產品功能使用分析來改善產品，使用 Google 提供的 <a href="https://firebase.google.com/docs/analytics">Firebase Analytics</a>。此外，PenCake 使用 <a href="https://firebase.google.com/docs/crashlytics">Firebase Crashlytics</a> 分析 App 異常終止的情況，並使用 <a href="https://firebase.google.com/docs/remote-config">Firebase Remote Config</a> 進行產品的遠端設定。這些服務會收集與使用者身分無關的匿名化產品使用資訊。這些資訊不會用於前述目的以外的任何其他用途。例如，我們不會將收集到的資訊用於目標式廣告，也不會將其提供作此用途。
             </p>
             <p>每項服務所收集的資訊如下。</p>
-            <h3 id="0fa1e810da504cc7969ce46a176e8160">共同收集的資訊</h3>
+            <h3 id="0fa1e810da504cc7969ce46a176e8160">所有服務都會收集的資訊</h3>
             <p>裝置型號、作業系統、App 套件 ID、開發平台</p>
             <h3 id="7bc76343f35244c78b3e302b4a12cdf3">Firebase Analytics</h3>
             <p>App 啟動、App 更新、工作階段持續時間等產品互動事件</p>
@@ -120,7 +120,7 @@ export default function PrivacyZhTw() {
               與當機錯誤相關的資訊（stack traces、relevant application state、custom keys、logs）
             </p>
             <h3 id="41071462cbd541d78144f6044dff20b3">Firebase Remote Config</h3>
-            <p>不會額外收集其他資訊。</p>
+            <p>沒有額外收集的資訊。</p>
             <p>如需更詳細的內容，請參考 Google 提供的下列兩份文件。</p>
             <ul>
               <li>

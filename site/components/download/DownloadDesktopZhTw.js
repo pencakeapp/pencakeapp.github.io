@@ -9,7 +9,8 @@ import { DOWNLOAD_URLS, MAC_VERSION } from "@/lib/download";
 // DownloadDesktopEn/Ko/Ja's layout with the legacy zh-TW copy
 // (content/zh-tw/download-desktop.json) reworded into natural Taiwan
 // Mandarin, and the Taiwan desktop screenshot. Shortcut labels follow the
-// desktop app's zh-Hant strings (以全頁查看・退出全頁・關閉預覽…). Section
+// desktop app's zh-Hant strings (以全頁查看・退出全頁・關閉預覽…), except
+// the app's 雙擊 (Mainland usage) — Taiwan says 按兩下 for a double-click. Section
 // anchors keep their legacy Notion block ids (shared with the English page
 // in the legacy export).
 
@@ -65,8 +66,8 @@ const SHORTCUTS = [
     rows: [
       {
         label: "編輯文章",
-        mac: { prose: "在想編輯的位置雙擊" },
-        win: { prose: "在想編輯的位置雙擊" },
+        mac: { prose: "在想編輯的位置按兩下" },
+        win: { prose: "在想編輯的位置按兩下" },
       },
       { label: "在文章中搜尋", mac: "⌘ + F", win: "Ctrl + F" },
       { label: "結束文章中搜尋", mac: "Esc", win: "Esc" },
@@ -145,7 +146,7 @@ export default function DownloadDesktopZhTw() {
           <Kicker>下載</Kicker>
           <h1>PenCake PC&nbsp;版</h1>
           <p className="pc-hero-sub">
-            在電腦上，<wbr />也用極簡的設計<wbr />專心寫作吧。<wbr />寫起來，<wbr />會更加得心應手。
+            在電腦上，<wbr />也能在極簡的畫面裡<wbr />專心寫作，<wbr />寫起來更順手。
           </p>
           <DownloadButtons anchorId="f402959fae914869855bb9dc4215b6ab" />
           <p className="pc-platforms">版本 {MAC_VERSION}</p>
@@ -281,17 +282,17 @@ export default function DownloadDesktopZhTw() {
         </section>
 
         {/* ——— Changelog ——— */}
-        <section className="pc-part" aria-label="更新紀錄">
+        <section className="pc-part" aria-label="更新記錄">
           <header className="pc-part-head">
             <div className="pc-kicker-rule" />
-            <h2>更新紀錄</h2>
+            <h2>更新記錄</h2>
           </header>
-          <nav className="pc-toc pc-dl-toc" aria-label="更新紀錄">
+          <nav className="pc-toc pc-dl-toc" aria-label="更新記錄">
             <a href="/changelog/desktop/?lang=zh-hant">
               <span className="pc-toc-emoji" aria-hidden="true">
                 🚀
               </span>
-              <span className="pc-toc-label">PC 版更新紀錄</span>
+              <span className="pc-toc-label">PC 版更新記錄</span>
               <span className="pc-toc-leader" />
               <span className="pc-toc-hint">→</span>
             </a>

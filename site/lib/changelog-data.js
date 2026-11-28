@@ -12,7 +12,7 @@ export const updateHistoryTitle = {
   fr: "Journal des modifications (ordinateur)",
   id: "Catatan Perubahan Desktop",
   "zh-hans": "PC版更新记录",
-  "zh-hant": "PC版|更新紀錄",
+  "zh-hant": "PC版|更新記錄",
 };
 
 export const newFeaturesTitle = {
