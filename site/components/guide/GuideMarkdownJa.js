@@ -10,10 +10,39 @@ import { phrases } from "@/lib/phrases";
 // lines per style, the second ("雪の降る夜") showing a marker mid-phrase,
 // in place of the legacy page's English sample lines.
 // Sections keep their legacy Notion block ids so #deep-links keep working.
+// Part IV (ruby) is new copy with no legacy page behind it, so its anchor
+// is the readable #ruby — the same id in every language. Its paragraphs
+// stay on one JSX line each: a line break would add a space mid-sentence.
 
 // Markdown marker, picked out in teal on the source side.
 function S({ children }) {
   return <b className="pc-md-sym">{children}</b>;
+}
+
+// Ruby as the app draws it: the reading set small above the base text.
+// <rp> keeps "漢字(かんじ)" readable where ruby isn't supported.
+function R({ base, ruby }) {
+  return (
+    <ruby>
+      {base}
+      <rp>(</rp>
+      <rt>{ruby}</rt>
+      <rp>)</rp>
+    </ruby>
+  );
+}
+
+// Ruby markup on the source side: ｜base《reading》 with the marks in teal.
+function RS({ base, ruby, bar = "｜" }) {
+  return (
+    <>
+      <S>{bar}</S>
+      {base}
+      <S>《</S>
+      {ruby}
+      <S>》</S>
+    </>
+  );
 }
 
 function Demo({ src, out, labels = false }) {
@@ -56,6 +85,12 @@ const PARTS = [
     numeral: "III",
     title: "区切り線",
     sample: "-----",
+  },
+  {
+    id: "ruby",
+    numeral: "IV",
+    title: "ルビ",
+    sample: "｜漢字《かんじ》",
   },
 ];
 
@@ -370,6 +405,112 @@ export default function GuideMarkdownJa() {
               src={<S>-----</S>}
               out={<hr className="pc-md-hr" />}
             />
+          </div>
+        </section>
+
+        {/* ——— IV. ルビ ——— */}
+        <section className="pc-part" aria-label="ルビ">
+          <PartHead part={PARTS[3]} />
+          <div className="pc-md-list">
+            <h3 className="pc-md-sub">ルビを振る</h3>
+            <p className="pc-md-p">
+              文字の上に、読みがなや意味を小さな文字で添えることができます。この小さな文字をルビと呼びます。ルビを振る文字の前に縦棒<b className="pc-md-sym">｜</b>を書き、そのすぐ後ろの<b className="pc-md-sym">《 》</b>の中にルビを書きます。
+            </p>
+            <Demo
+              labels
+              src={
+                <>
+                  <RS base="薔薇" ruby="ばら" />の花が咲いた。{"\n"}
+                  <RS base="故郷" ruby="ふるさと" />に帰る。{"\n"}
+                  <RS base="New York" ruby="ニューヨーク" />の冬
+                </>
+              }
+              out={
+                <>
+                  <p>
+                    <R base="薔薇" ruby="ばら" />の花が咲いた。
+                  </p>
+                  <p>
+                    <R base="故郷" ruby="ふるさと" />に帰る。
+                  </p>
+                  <p>
+                    <R base="New York" ruby="ニューヨーク" />の冬
+                  </p>
+                </>
+              }
+            />
+            <p className="pc-md-p pc-md-p-after">
+              縦棒は、全角の<b className="pc-md-sym">｜</b>と半角の<b className="pc-md-sym">|</b>のどちらでも使えます。
+            </p>
+
+            <h3 className="pc-md-sub">ツールバーで入力する</h3>
+            <p className="pc-md-p">
+              ツールバーの<span className="pc-md-nobr">B・I・U</span>が並ぶ列で、右端の<b className="pc-md-sym">⋯</b>ボタンをタップすると、ルビボタンが表示されます。文字を選択してルビボタンをタップすると、選択した文字が<span className="pc-md-sample">｜漢字《》</span>に変わり、カーソルが<b className="pc-md-sym">《 》</b>の中に移動します。あとはルビを入力するだけです。
+            </p>
+            <p className="pc-md-p">
+              文字を選択せずにルビボタンをタップすると、<span className="pc-md-sample">｜《》</span>が入力され、カーソルが<b className="pc-md-sym">｜</b>のすぐ後ろに置かれます。
+            </p>
+
+            <h3 className="pc-md-sub">書式と組み合わせる</h3>
+            <p className="pc-md-p">
+              ルビに書式を付けるには、ルビの記法全体を書式記号で囲みます。ルビの記法の中に書いた書式記号は書式にならず、そのまま文字として表示されます。
+            </p>
+            <Demo
+              src={
+                <>
+                  <S>**</S>
+                  <RS base="薔薇" ruby="ばら" />
+                  <S>**</S>の花が咲いた。{"\n"}
+                  <S>==</S>
+                  <RS base="故郷" ruby="ふるさと" />
+                  <S>==</S>に帰る。
+                </>
+              }
+              out={
+                <>
+                  <p>
+                    <strong>
+                      <R base="薔薇" ruby="ばら" />
+                    </strong>
+                    の花が咲いた。
+                  </p>
+                  <p>
+                    <mark>
+                      <R base="故郷" ruby="ふるさと" />
+                    </mark>
+                    に帰る。
+                  </p>
+                </>
+              }
+            />
+
+            <h3 className="pc-md-sub">❌ 間違った使い方</h3>
+            <p className="pc-md-p">
+              縦棒を省略したり、<b className="pc-md-sym">｜</b>の直後や<b className="pc-md-sym">《</b>の直前にスペースを入れたりすると、ルビとして表示されません。ルビの記法は1行で書き、ルビを振る文字は20文字まで、ルビは50文字までにしてください。ルビを振る文字が漢字だけの場合も、縦棒は省略できません。
+            </p>
+            <Demo
+              src={
+                <>
+                  薔薇<S>《</S>ばら<S>》</S> ❌{"\n"}
+                  <S>｜</S> 薔薇<S>《</S>ばら<S>》</S> ❌{"\n"}
+                  <S>｜</S>薔薇 <S>《</S>ばら<S>》</S> ❌
+                </>
+              }
+            />
+
+            <div className="pc-note pc-md-note">
+              <span className="pc-note-emoji" aria-hidden="true">
+                💡
+              </span>
+              <div>
+                <p>
+                  ルビを表示したくない場合は、<code>メインメニュー</code> &gt; <code>アプリの設定</code> &gt; <code>詳細設定</code>で<code>ルビ表示</code>をオフにできます。オフにすると、記号がそのまま表示されます。
+                </p>
+                <p>
+                  ルビのある記事は、行間を「狭く」に設定していても、閲覧モードでは「広く」で表示されます。
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 

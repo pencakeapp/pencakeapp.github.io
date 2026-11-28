@@ -451,8 +451,9 @@ export default function GuideMarkdownKo() {
 
             <h3 className="pc-md-sub">툴바로 입력하기</h3>
             <p className="pc-md-p">
-              툴바의 서식 버튼 줄에서 <b className="pc-md-sym">⋯</b> 버튼을
-              누르면 루비 버튼이 나타납니다. 글자를 선택하고 루비 버튼을
+              툴바의 <span className="pc-md-nobr">B·I·U</span> 버튼 줄에서 맨
+              오른쪽 <b className="pc-md-sym">⋯</b> 버튼을 누르면 루비 버튼이
+              나타납니다. 글자를 선택하고 루비 버튼을
               누르면 선택한 글자가{" "}
               <span className="pc-md-nobr">
                 <span className="pc-md-sample">｜漢字《》</span>처럼
