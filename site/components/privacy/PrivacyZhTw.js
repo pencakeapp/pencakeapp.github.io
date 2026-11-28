@@ -63,7 +63,7 @@ export default function PrivacyZhTw() {
             {SECTIONS.map((s) => (
               <a href={`#${s.id}`} key={s.id}>
                 <span className="pc-prv-toc-num">{s.numeral}</span>
-                <span className="pc-toc-label">{plain(s.title)}</span>
+                <span className="pc-toc-label">{phrases(s.title)}</span>
                 <span className="pc-toc-leader" />
                 <span className="pc-toc-hint">→</span>
               </a>

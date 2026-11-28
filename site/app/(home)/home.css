@@ -132,6 +132,19 @@ a {
   overflow-wrap: anywhere;
 }
 
+/* Table-of-contents labels wrap at the same phrase boundaries, but they
+   share a flex row with a no-wrap hint (the e-mail address on the contact
+   row), so a tight row shrinks the label. With overflow-wrap:anywhere it
+   would shrink below its longest phrase and break mid-word; break-word
+   keeps each phrase whole. On a 320px screen the contact row's hint then
+   runs a few pixels past the row's edge, as the English and Korean rows
+   already do. */
+.pc-body:lang(ja) .pc-toc-label,
+.pc-body:lang(zh-TW) .pc-toc-label {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
 /* summary adds one type selector, so this outranks the keep-all rule
    above — (0,3,2) vs (0,3,1) — whatever order the two end up in. */
 .pc-body:lang(ja) .pc-faq-item summary h3,

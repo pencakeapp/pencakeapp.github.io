@@ -9,14 +9,17 @@ import { phrases } from "@/lib/phrases";
 // phrasing, not a word-for-word translation). Headings and short lines only
 // wrap at punctuation, spaces and <wbr> phrase boundaries (home.css:
 // :lang(zh-TW) keep-all); copy strings mark those boundaries with "|"
-// (lib/phrases.js), and a no-break space ( ) holds a Latin word or a
+// (lib/phrases.js), and a no-break space (\u00a0) holds a Latin word or a
 // number to the Chinese next to it inside a phrase.
 
 // 항목마다 .webp 와 .jpg 가 짝으로 존재한다 — 둘 다 `npm run screenshots`
 // (scripts/make-screenshots.sh) 가 만든다. 짝이 어긋나지 않도록 확장자는
 // 여기에 적지 않는다.
 // TODO: 대만 번체 스크린샷이 준비될 때까지 영어판(screenshot_N)을 복사한
-// 임시 이미지다. `npm run screenshots -- -l zh-tw` 로 같은 이름에 덮어쓰면 된다.
+// 임시 이미지다. Figma 원본을 레포 루트의 temp/zh-tw/ 에 두고 site/ 에서
+// `npm run screenshots -- -l zh-tw -i ../temp/zh-tw --install` 을 실행하면
+// 같은 이름에 덮어쓴다. (-i 로 언어별 폴더를 지정해야 한다 — 기본 입력
+// 폴더 temp/ 에는 다른 언어 원본이 있어 번호가 겹치면 스크립트가 멈춘다.)
 const SCREENSHOTS = [
   { base: "/assets/images/appstore/screenshot_1_zh-tw", alt: "PenCake App：極簡的日記列表" },
   { base: "/assets/images/appstore/screenshot_2_zh-tw", alt: "PenCake App：以優美明體寫下的日記" },
@@ -52,7 +55,7 @@ const FEATURES = [
   {
     emoji: "🔒",
     title: "安心書寫",
-    body: "自動儲存、|版本記錄、|從垃圾桶還原，|還有 Face ID / Touch ID 鎖定。|你寫下的文字，|只屬於你。",
+    body: "自動儲存、|版本記錄、|從垃圾桶還原，|還有 Face\u00a0ID / Touch\u00a0ID\u00a0鎖定。|你寫下的文字，|只屬於你。",
   },
   {
     emoji: "📖",
@@ -120,9 +123,9 @@ const REVIEWS = [
 
 const RESOURCES = [
   { emoji: "❓", label: "常見問題", href: "/zh-tw/faq/", hint: "→" },
-  { emoji: "👩🏻‍💻", label: "設定文字格式（Markdown 指南）", href: "/zh-tw/guide/markdown/", hint: "→" },
+  { emoji: "👩🏻‍💻", label: "設定文字格式|（Markdown 指南）", href: "/zh-tw/guide/markdown/", hint: "→" },
   { emoji: "🛡️", label: "隱私權政策", href: "/zh-tw/privacy/", hint: "→" },
-  { emoji: "📩", label: "聯絡我們", href: "mailto:pencake.app@gmail.com", hint: "pencake.app@gmail.com" },
+  { emoji: "📩", label: "聯絡|我們", href: "mailto:pencake.app@gmail.com", hint: "pencake.app@gmail.com" },
 ];
 
 function Stars({ n }) {
@@ -170,9 +173,9 @@ export default function HomeZhTw() {
             <br />
             {/* U+2060 word joiners glue the dash to both neighbours, so a
                 narrow screen can't strand "——" at the start of a line. */}
-            {phrases("自 2018 年起，|全球累計下載 280 萬次的|簡約寫作 App⁠")}
+            {phrases("自\u00a02018\u00a0年起，|全球累計下載\u00a0280\u00a0萬次的|簡約寫作\u00a0App\u2060")}
             <span className="pc-zh-punct">——</span>
-            {"⁠"}PenCake。
+            {"\u2060"}PenCake。
           </p>
           <div className="pc-rise pc-rise-4">
             <DownloadButtons />
@@ -226,8 +229,8 @@ export default function HomeZhTw() {
             </div>
             <p className="pc-finenote">
               {phrases(
-                "自動同步、PC 版、主題與字體等|部分功能，|需升級至高級版|才能使用。" +
-                  "|Markdown 目前支援|粗體、斜體、底線、刪除線、螢光筆、標題與分隔線。"
+                "自動同步、PC\u00a0版、主題與字體等|部分功能，|需升級至高級版|才能使用。" +
+                  "|Markdown\u00a0目前支援|粗體、斜體、底線、刪除線、螢光筆、標題與分隔線。"
               )}
             </p>
           </div>
@@ -274,7 +277,7 @@ export default function HomeZhTw() {
                   <span className="pc-toc-emoji" aria-hidden="true">
                     {r.emoji}
                   </span>
-                  <span className="pc-toc-label">{r.label}</span>
+                  <span className="pc-toc-label">{phrases(r.label)}</span>
                   <span className="pc-toc-leader" />
                   <span className="pc-toc-hint">{r.hint}</span>
                 </a>

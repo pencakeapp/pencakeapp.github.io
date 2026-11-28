@@ -2,6 +2,7 @@ import GoogleAnalytics from "@/components/GoogleAnalytics";
 import Footer from "@/components/pc/Footer";
 import Kicker from "@/components/pc/Kicker";
 import TopNav from "@/components/pc/TopNav";
+import { phrases } from "@/lib/phrases";
 
 // Redesigned Japanese Markdown guide — GuideMarkdownEn/Ko's layout with
 // the legacy Japanese copy (content/ja/guide-markdown.json) reworded into
@@ -41,7 +42,7 @@ const PARTS = [
   {
     id: "169a029ac0a34633bd498abf05fcf3bf",
     numeral: "I",
-    title: "テキストスタイル",
+    title: "テキスト|スタイル",
     sample: "**太字**",
   },
   {
@@ -63,7 +64,7 @@ function PartHead({ part }) {
     <header className="pc-part-head" id={part.id}>
       <div className="pc-kicker-rule" />
       <h2>
-        <span className="pc-part-num">{part.numeral}</span> · {part.title}
+        <span className="pc-part-num">{part.numeral}</span> · {phrases(part.title)}
       </h2>
     </header>
   );
@@ -104,7 +105,7 @@ export default function GuideMarkdownJa() {
             {PARTS.map((p) => (
               <a href={`#${p.id}`} key={p.id}>
                 <span className="pc-md-toc-num">{p.numeral}</span>
-                <span className="pc-toc-label">{p.title}</span>
+                <span className="pc-toc-label">{phrases(p.title)}</span>
                 <span className="pc-toc-leader" />
                 <span className="pc-md-toc-hint">{p.sample}</span>
               </a>

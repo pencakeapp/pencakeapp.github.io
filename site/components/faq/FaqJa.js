@@ -3,6 +3,7 @@ import FaqDeepLinks from "@/components/faq/FaqDeepLinks";
 import Footer from "@/components/pc/Footer";
 import Kicker from "@/components/pc/Kicker";
 import TopNav from "@/components/pc/TopNav";
+import { phrases, plain } from "@/lib/phrases";
 
 // Redesigned Japanese FAQ — FaqEn/FaqKo's layout. The answers follow the
 // Korean FAQ question for question, reworded from the legacy Japanese page
@@ -189,7 +190,7 @@ const SECTIONS = [
   {
     id: "30b2a4162f514370bd0bd84fe65770ad",
     numeral: "III",
-    title: "プレミアムの購入",
+    title: "プレミアムの|購入",
     items: [
       {
         id: "401b2d94b0ba4db4a86efdbce97dbfcf",
@@ -428,7 +429,7 @@ export default function FaqJa() {
             {SECTIONS.map((s) => (
               <a href={`#${s.id}`} key={s.id}>
                 <span className="pc-faq-toc-num">{s.numeral}</span>
-                <span className="pc-toc-label">{s.title}</span>
+                <span className="pc-toc-label">{phrases(s.title)}</span>
                 <span className="pc-toc-leader" />
                 <span className="pc-toc-hint">{s.items.length}件の質問</span>
               </a>
@@ -438,11 +439,11 @@ export default function FaqJa() {
 
         {/* ——— Q&A ——— */}
         {SECTIONS.map((s) => (
-          <section className="pc-faq-part" key={s.id} aria-label={s.title}>
+          <section className="pc-faq-part" key={s.id} aria-label={plain(s.title)}>
             <header className="pc-faq-part-head" id={s.id}>
               <div className="pc-kicker-rule" />
               <h2>
-                <span className="pc-faq-part-num">{s.numeral}</span> · {s.title}
+                <span className="pc-faq-part-num">{s.numeral}</span> · {phrases(s.title)}
               </h2>
             </header>
             <div className="pc-faq-list">

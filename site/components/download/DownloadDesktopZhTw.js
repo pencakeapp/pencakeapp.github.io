@@ -292,7 +292,7 @@ export default function DownloadDesktopZhTw() {
               <span className="pc-toc-emoji" aria-hidden="true">
                 🚀
               </span>
-              <span className="pc-toc-label">PC 版更新記錄</span>
+              <span className="pc-toc-label">PC&nbsp;版<wbr />更新記錄</span>
               <span className="pc-toc-leader" />
               <span className="pc-toc-hint">→</span>
             </a>

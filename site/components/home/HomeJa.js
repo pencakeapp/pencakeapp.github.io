@@ -117,9 +117,9 @@ const REVIEWS = [
 
 const RESOURCES = [
   { emoji: "❓", label: "よくある質問", href: "/ja/faq/", hint: "→" },
-  { emoji: "👩🏻‍💻", label: "書式を設定する（マークダウンガイド）", href: "/ja/guide/markdown/", hint: "→" },
-  { emoji: "🛡️", label: "プライバシーポリシー", href: "/ja/privacy/", hint: "→" },
-  { emoji: "📩", label: "お問い合わせ", href: "mailto:pencake.app@gmail.com", hint: "pencake.app@gmail.com" },
+  { emoji: "👩🏻‍💻", label: "書式を設定する|（マークダウン|ガイド）", href: "/ja/guide/markdown/", hint: "→" },
+  { emoji: "🛡️", label: "プライバシー|ポリシー", href: "/ja/privacy/", hint: "→" },
+  { emoji: "📩", label: "お問い|合わせ", href: "mailto:pencake.app@gmail.com", hint: "pencake.app@gmail.com" },
 ];
 
 function Stars({ n }) {
@@ -268,7 +268,7 @@ export default function HomeJa() {
                   <span className="pc-toc-emoji" aria-hidden="true">
                     {r.emoji}
                   </span>
-                  <span className="pc-toc-label">{r.label}</span>
+                  <span className="pc-toc-label">{phrases(r.label)}</span>
                   <span className="pc-toc-leader" />
                   <span className="pc-toc-hint">{r.hint}</span>
                 </a>

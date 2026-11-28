@@ -294,7 +294,9 @@ export default function DownloadDesktopJa() {
               <span className="pc-toc-emoji" aria-hidden="true">
                 🚀
               </span>
-              <span className="pc-toc-label">PC版のアップデート履歴</span>
+              <span className="pc-toc-label">
+                PC版の<wbr />アップデート履歴
+              </span>
               <span className="pc-toc-leader" />
               <span className="pc-toc-hint">→</span>
             </a>
