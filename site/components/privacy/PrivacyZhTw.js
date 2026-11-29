@@ -106,7 +106,7 @@ export default function PrivacyZhTw() {
           <PartHead section={SECTIONS[2]} />
           <div className="pc-prose">
             <p>
-              PenCake 為了透過使用者現況分析與產品功能使用分析來改善產品，使用 Google 提供的 <a href="https://firebase.google.com/docs/analytics">Firebase Analytics</a>。此外，PenCake 使用 <a href="https://firebase.google.com/docs/crashlytics">Firebase Crashlytics</a> 分析 App 異常終止的情況，並使用 <a href="https://firebase.google.com/docs/remote-config">Firebase Remote Config</a> 進行產品的遠端設定。這些服務會收集與使用者身分無關的匿名化產品使用資訊。這些資訊不會用於前述目的以外的任何其他用途。例如，我們不會將收集到的資訊用於目標式廣告，也不會將其提供作此用途。
+              PenCake 為了透過使用者現況分析與產品功能使用分析來改善產品，使用 Google 提供的 <a href="https://firebase.google.com/docs/analytics">Firebase Analytics</a>。此外，PenCake 使用 <a href="https://firebase.google.com/docs/crashlytics">Firebase Crashlytics</a> 分析 App 異常終止的情況，並使用 <a href="https://firebase.google.com/docs/remote-config">Firebase Remote Config</a> 進行產品的遠端設定。這些服務會收集與使用者身分無關的匿名化產品使用資訊。這些資訊不會用於前述目的以外的任何其他用途。例如，我們不會將收集到的資訊用於目標式廣告，也不會為此類用途提供這些資訊。
             </p>
             <p>每項服務所收集的資訊如下。</p>
             <h3 id="0fa1e810da504cc7969ce46a176e8160">所有服務都會收集的資訊</h3>
