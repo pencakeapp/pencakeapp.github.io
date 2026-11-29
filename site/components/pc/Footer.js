@@ -26,7 +26,7 @@ export default function Footer({ path = "/", lang = "en" }) {
       <p className="pc-footer-langs">
         {LANGUAGES.map((l, i) => (
           <span key={l.key}>
-            {i > 0 && <span className="pc-footer-sep"> · </span>}
+            {i > 0 && <span className="pc-footer-sep">&nbsp;· </span>}
             {l.key === lang ? (
               <span className="pc-current">{l.label}</span>
             ) : (

@@ -228,7 +228,7 @@ export default function ChangelogApp() {
         <p className="pc-footer-langs">
           {LANGUAGES.map((l, i) => (
             <span key={l.label}>
-              {i > 0 && <span className="pc-footer-sep"> · </span>}
+              {i > 0 && <span className="pc-footer-sep">&nbsp;· </span>}
               {(l.code || DEFAULT_LANG) === lang ? (
                 <span className="pc-current">{l.label}</span>
               ) : (

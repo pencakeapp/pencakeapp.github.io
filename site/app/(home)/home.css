@@ -705,6 +705,16 @@ a {
   color: var(--pc-ink);
 }
 
+/* Each language name wraps as one unit: CJK names (简体中文, 한국어) would
+   otherwise break between characters, and "Bahasa Indonesia" at its space.
+   The line then breaks only after a separator, whose leading space is a
+   no-break space in the markup so the "·" stays at the end of the line
+   instead of starting the next one. */
+.pc-footer-langs a,
+.pc-footer-langs .pc-current {
+  white-space: nowrap;
+}
+
 .pc-footer-copy {
   margin: 14px 0 0;
   font-size: 12.5px;
