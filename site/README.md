@@ -1,8 +1,8 @@
 # PenCake Website (Next.js)
 
 pencake.app 정적 사이트의 소스입니다. Next.js(App Router) **정적 export**로 빌드되어
-GitHub Pages로 배포됩니다. 빌드 결과물(`out/`)은 기존 사이트와 URL 구조·마크업·메타데이터가
-동일하도록 설계되었습니다.
+GitHub Pages로 배포됩니다. 빌드 결과물(`out/`)은 기존 사이트와 URL 구조·메타데이터·
+#앵커 id 가 같도록 유지합니다. 페이지 본문은 전 언어가 리디자인되어 레거시 마크업과는 다릅니다.
 
 ## 요구 사항
 
@@ -14,7 +14,8 @@ GitHub Pages로 배포됩니다. 빌드 결과물(`out/`)은 기존 사이트와
 npm install        # 의존성 설치
 npm run dev        # 개발 서버 (http://localhost:3000)
 npm run build      # 정적 빌드 → out/
-npm run verify     # out/ 을 레거시 HTML(레포 루트)과 대조 검증
+npm run verify     # out/ 점검 — 전 페이지 존재·고정 앵커(scripts/anchors.json)·앱 딥링크·다운로드 링크
+node scripts/verify.mjs --update-anchors  # 페이지·언어를 추가한 뒤에만: 앵커 스냅샷 갱신
 npm run extract    # 레거시 HTML → content/ JSON 재추출 (초기 이관용, 일반적으로 불필요)
 npm run qr         # 모바일 다운로드 페이지의 QR SVG 재생성 (URL 변경 시에만)
 ```
@@ -59,7 +60,7 @@ app/
                   리디자인되면서 삭제 — 정적 export 는 페이지를 하나도 만들지 않는
                   동적 라우트를 거부함. SitePage·lib/blocks.js 등 레거시 렌더러는
                   남아 있지만 이제 어떤 라우트도 쓰지 않음)
-components/       페이지 렌더러(SitePage)와 클라이언트 동작들.
+components/       페이지 본문 컴포넌트와 클라이언트 동작들.
                   리디자인 본문은 언어별로 <이름>En.js / <이름>Ko.js /
                   <이름>Ja.js / <이름>ZhTw.js / <이름>ZhCn.js / <이름>Es.js / <이름>Pt.js / <이름>Fr.js / <이름>De.js / <이름>Id.js 로 나뉩니다
                   (레이아웃은 공유, 카피·자산만 언어별)
@@ -75,20 +76,22 @@ components/       페이지 렌더러(SitePage)와 클라이언트 동작들.
                   faq/FaqDeepLinks.js 가 #해시 → <details> 열기+스크롤 처리
   pc/             리디자인 페이지 공용 컴포넌트(Kicker·Footer·TopNav).
                   Footer 는 path prop 으로 언어 링크를 페이지별로 생성
-  NotionBehaviors.js       토글·#해시 스크롤+하이라이트·이미지 패딩 픽스
+  NotionBehaviors.js       (레거시 Notion 페이지용 — 현재 어떤 라우트도 안 씀)
   DownloadHandlers.js      PC 다운로드 링크(data-download) 클릭 처리
   MobileDownloadRedirect.js 홈의 모바일 다운로드 버튼 UA 분기
-                           (`#downloadMobile` = 레거시 홈,
-                            `[data-download-mobile]` = 리디자인 홈. 리디자인
-                            홈은 히어로·CTA 두 곳에 버튼이 있어 위임 처리)
+                           (`[data-download-mobile]` 버튼 — 히어로·CTA 두 곳에
+                            있어 위임 처리. 선택자의 `#downloadMobile` 은 레거시
+                            홈용으로, 지금은 해당 요소가 없음)
   GoogleAnalytics.js       gtag 로더 (G-ZZNDMTFTKD)
   ChangelogApp.js          PC 버전 업데이트 기록 페이지
-content/<lang>/<page>.json  페이지별 콘텐츠 (메타 + 본문 블록)
+content/<lang>/<page>.json  페이지별 메타(title·description·og·twitter·canonical·
+                  hreflang). 함께 들어 있는 본문 blocks 는 레거시 이관 흔적으로
+                  이제 어떤 페이지도 그리지 않음
 lib/
   download.js     ★ PC 앱 버전 상수(MAC_VERSION/WIN_VERSION)와 다운로드 URL
   stores.js       ★ 모바일 스토어 URL·기기 판별·QR 리다이렉트 스크립트
   changelog-data.js ★ PC 버전 업데이트 기록 데이터
-  blocks.js       새 콘텐츠 블록 빌더 (callout·heading·text·bullet·image…)
+  blocks.js       레거시 콘텐츠 블록 빌더 (현재 어떤 라우트도 안 씀)
   metadata.js     추출된 메타 → Next Metadata 매핑
   fonts.js        웹폰트 CSS 주소. Source Serif Pro(전 언어)·Noto Serif SC(간체)는
                   셀프 호스팅, 한글·일본어·번체 세리프는 Google Fonts
@@ -96,9 +99,10 @@ lib/
                   phrases() 가 <wbr> 로 바꾸고(home.css :lang(ja)·:lang(zh-TW)·
                   :lang(zh-CN) 의 keep-all 과 짝),
                   plain() 은 aria-label·목차·document.title 용으로 지움
-scripts/          extract.mjs(이관), verify.mjs(충실도 검증 — 리디자인된
-                  페이지는 REDESIGNED 목록으로 레거시 대조를 스킵하되 출력
-                  존재 여부는 계속 검사), make-qr.mjs(QR SVG 생성)
+scripts/          extract.mjs(이관), make-qr.mjs(QR SVG 생성),
+                  verify.mjs(out/ 점검 — 전 페이지 존재, anchors.json 에 고정한
+                  레거시 블록 id 앵커, 앱이 여는 FAQ 딥링크(APP_DEEP_LINKS),
+                  PC 다운로드 링크, 루트 파일), anchors.json(페이지별 앵커 스냅샷)
 public/           assets(css/images/fonts)·favicon·robots·sitemap·CNAME·검색엔진 인증 파일
                   assets/fonts/ = 셀프 호스팅 웹폰트(Source Serif Pro·Noto Serif SC).
                   Google Fonts 파일 무수정 복사본 + url() 만 바꾼 CSS + OFL.txt.
@@ -112,37 +116,33 @@ public/           assets(css/images/fonts)·favicon·robots·sitemap·CNAME·검
 2. `lib/changelog-data.js` 의 `logs` 배열 맨 앞에 새 항목 추가 (9개 언어)
 
 ### 기존 페이지 문구 수정
-`content/<lang>/<page>.json` 의 `blocks` 배열에서 해당 블록의 `html` 을 수정합니다.
-블록의 `type` 필드로 종류를 식별할 수 있습니다. 다국어 패리티: 같은 수정을
-9개 언어 파일에 반영해야 합니다.
+본문 문구는 언어별 컴포넌트의 JSX 에 있습니다 — 예: 한국어 FAQ 는
+`components/faq/FaqKo.js`, 영어 홈은 `components/home/HomeEn.js`. 다국어 패리티: 같은
+수정을 10개 언어 컴포넌트에 반영해야 합니다. 섹션·질문을 새로 넣을 때도 해당
+컴포넌트에 JSX 로 추가합니다.
 
-### 새 콘텐츠 블록 추가
-`blocks` 배열에 빌더 참조 항목을 삽입합니다 (마크업은 자동 생성):
-
-```json
-{ "new": "callout", "icon": "💡", "html": "안내 문구 <b>강조</b> 가능" }
-{ "new": "heading1", "html": "새 섹션" }
-{ "new": "text", "html": "본문 문단" }
-{ "new": "bullet", "html": "불릿 항목" }
-{ "new": "image", "src": "/assets/images/pencake_xxx_ko.png" }
-{ "new": "divider" }
-{ "new": "spacer" }
-```
-
-지원 빌더는 `lib/blocks.js` 참고. `blockId`(uuid)를 주면 `#앵커` 딥링크 대상이 됩니다.
+제목·설명 등 메타는 `content/<lang>/<page>.json` 의 `meta` 를 고치고, 레포 루트의
+레거시 HTML(`<lang>/…/index.html` 의 `<head>`)도 같이 고쳐야 `npm run extract` 가
+되돌리지 않습니다.
 
 ### 새 페이지 추가
 1. `content/<lang>/<새페이지>.json` 생성 — 기존 페이지 JSON을 복사해 `meta`(title,
-   description, og, hreflang, canonical)와 `blocks` 수정이 가장 쉬움
+   description, og, hreflang, canonical)를 수정 (`blocks` 는 쓰이지 않음)
 2. 영어는 `app/(home)/<경로>/page.js`, 나머지 언어는 각 언어 그룹의
    `app/(<lang>)/<lang>/<경로>/page.js` 를 기존 라우트 파일 복사로 생성하고,
    본문은 언어별 컴포넌트(`components/<영역>/<이름><Lang>.js`)로 작성
 3. `public/sitemap.xml` 에 URL 추가, 관련 페이지 hreflang/언어 스위처 링크 갱신
+4. `scripts/verify.mjs` 의 `PAGES`·`REDESIGNED` 에 추가하고 빌드 후
+   `node scripts/verify.mjs --update-anchors` 로 앵커 스냅샷 갱신
 
-### FAQ 앵커 ID (중요)
-FAQ 질문 블록의 `id` / `data-block-id` uuid는 앱에서 딥링크로 사용됩니다.
-**절대 변경하지 마세요.** `npm run verify` 가 레거시 대비 누락을 검사합니다
-(레거시 HTML이 레포에 남아 있는 동안).
+### 앵커 ID (중요)
+FAQ·개인정보처리방침·가이드·PC 다운로드의 섹션·질문 `id`(레거시 Notion 블록 id,
+32자리 16진수)는 옛 `/…#id` 링크와 앱 도움말 버튼의 딥링크가 사용합니다.
+**절대 변경하지 마세요.** `npm run verify` 가 `scripts/anchors.json` 에 고정된 앵커가
+모두 남아 있는지, 앱이 여는 FAQ 앵커(`verify.mjs` 의 `APP_DEEP_LINKS`)가 있는지
+검사합니다. 앵커가 사라졌다는 오류를 `--update-anchors` 로 덮지 마세요 — 스냅샷
+갱신은 페이지·언어를 추가했을 때만 합니다. 앱의 딥링크 주소가 바뀌면
+`APP_DEEP_LINKS` 도 함께 고칩니다(앱 레포 로케일의 `app.faqSyncFilesUrl`).
 
 ## 배포
 

@@ -1,14 +1,23 @@
 /**
- * Fidelity verification: compares every exported page in site/out/
- * against the legacy static page it replaces.
+ * Output verification for site/out/.
  *
- * Checks, per page:
- *  1. anchor ids + data-block-ids (FAQ deep links must keep working)
- *  2. full DOM walk of #notion-app: tag, class, id, href/src,
- *     normalized style, and text content
- *  3. head metadata: title, description, canonical, hreflang pairs,
- *     og:*, twitter:*
- *  4. desktop download links carry data-download attributes
+ * Every page has been redesigned, so none is compared with the legacy
+ * static page it replaced any more (the comparison below only runs for a
+ * page left out of REDESIGNED). What is checked now:
+ *  1. every page of every language exists in out/
+ *  2. anchors: each page still carries the legacy Notion block ids pinned
+ *     in scripts/anchors.json, so old /…#id links keep working, and the
+ *     FAQ anchors the app's help button opens (APP_DEEP_LINKS) exist
+ *  3. desktop download links carry data-download attributes
+ *  4. root files (CNAME, robots.txt, sitemap.xml, …) exist
+ *
+ * `node scripts/verify.mjs --update-anchors` rewrites anchors.json from the
+ * current out/ — run it only after adding a page or language, never to
+ * paper over an anchor that went missing.
+ *
+ * For a page not in REDESIGNED it would also compare, against the legacy
+ * page: anchor ids + data-block-ids, a full DOM walk of #notion-app, and
+ * head metadata.
  */
 import * as cheerio from "cheerio";
 import fs from "node:fs";
@@ -86,6 +95,26 @@ const REDESIGNED = new Set([
   "id/download/desktop/index.html",
   "id/download/mobile/index.html",
 ]);
+// FAQ anchors the PenCake apps open from their help screens
+// (app.faqSyncFilesUrl in the app repo's locale files). They live in
+// anchors.json too, but are listed here so that regenerating the snapshot
+// can't drop one unnoticed.
+const APP_DEEP_LINKS = {
+  "faq/index.html": "f6052d5960f44f80a9d203216e2c6b65",
+  "ko/faq/index.html": "c2eea6755dcb417fb00c8c25d363c47a",
+  "ja/faq/index.html": "5c2b009c646441da9e1db39e153d98fb",
+  "zh-tw/faq/index.html": "4d8cd19e491d4d3cbff47401ff614ae8",
+  "zh-cn/faq/index.html": "49d86a2a81324ced8c57e78e5d233639",
+  "es/faq/index.html": "cd53bfd85d034a8b8015ad0cf71fa6b2",
+  "pt/faq/index.html": "b16e974104d9409c9313545d5a0a25d1",
+  "fr/faq/index.html": "f6052d5960f44f80a9d203216e2c6b65",
+  "de/faq/index.html": "f6052d5960f44f80a9d203216e2c6b65",
+  "id/faq/index.html": "f6052d5960f44f80a9d203216e2c6b65",
+};
+const ANCHORS_FILE = path.join(__dirname, "anchors.json");
+// Legacy Notion block ids are 32 lowercase hex characters.
+const ANCHOR_ID = /^[0-9a-f]{32}$/;
+
 const PAGES = [
   "index.html",
   "faq/index.html",
@@ -260,6 +289,20 @@ function compareIds(origHtml, newHtml, label, problems) {
   }
 }
 
+function anchorIds(html) {
+  const $ = cheerio.load(html);
+  return $("[id]")
+    .map((_, el) => $(el).attr("id"))
+    .get()
+    .filter((id) => ANCHOR_ID.test(id));
+}
+
+const updateAnchors = process.argv.includes("--update-anchors");
+const anchorSnapshot = updateAnchors
+  ? {}
+  : JSON.parse(fs.readFileSync(ANCHORS_FILE, "utf8"));
+let anchorsChecked = 0;
+
 let pagesChecked = 0;
 for (const lang of LANGS) {
   const prefix = lang === "en" ? "" : lang + "/";
@@ -277,7 +320,29 @@ for (const lang of LANGS) {
       continue;
     }
     if (REDESIGNED.has(label)) {
-      console.log(`~ skipped (redesigned): ${label}`);
+      const present = new Set(anchorIds(fs.readFileSync(newFile, "utf8")));
+      if (updateAnchors) {
+        anchorSnapshot[label] = [...present].sort();
+        continue;
+      }
+      const pinned = anchorSnapshot[label];
+      if (!pinned) {
+        console.log(`\n=== ${label}: not in scripts/anchors.json (new page? run with --update-anchors)`);
+        totalProblems++;
+      } else {
+        const missing = pinned.filter((id) => !present.has(id));
+        anchorsChecked += pinned.length;
+        if (missing.length) {
+          totalProblems += missing.length;
+          console.log(`\n=== ${label}: ${missing.length} pinned anchor(s) missing`);
+          for (const id of missing) console.log(`  - #${id}`);
+        }
+      }
+      const deepLink = APP_DEEP_LINKS[label];
+      if (deepLink && !present.has(deepLink)) {
+        console.log(`\n=== ${label}: app deep-link anchor #${deepLink} missing`);
+        totalProblems++;
+      }
       continue;
     }
     const problems = [];
@@ -317,5 +382,15 @@ for (const f of ["CNAME", "robots.txt", "sitemap.xml", "favicon.ico", "app-ads.t
   }
 }
 
-console.log(`\nChecked ${pagesChecked} pages. Problems: ${totalProblems}`);
+if (updateAnchors) {
+  fs.writeFileSync(ANCHORS_FILE, JSON.stringify(anchorSnapshot, null, 2) + "\n");
+  const count = Object.values(anchorSnapshot).reduce((n, ids) => n + ids.length, 0);
+  console.log(`\nWrote ${path.relative(process.cwd(), ANCHORS_FILE)}: ${count} anchors on ${Object.keys(anchorSnapshot).length} pages.`);
+  process.exit(totalProblems ? 1 : 0);
+}
+
+console.log(
+  `\nChecked ${anchorsChecked} pinned anchors on ${Object.keys(anchorSnapshot).length} pages` +
+    ` (+ ${Object.keys(APP_DEEP_LINKS).length} app deep links), ${pagesChecked} legacy comparisons. Problems: ${totalProblems}`
+);
 process.exit(totalProblems ? 1 : 0);

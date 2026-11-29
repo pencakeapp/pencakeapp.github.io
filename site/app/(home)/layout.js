@@ -7,9 +7,9 @@ export const viewport = {
   initialScale: 1,
 };
 
-// Root layout for the redesigned pages (home, FAQ, guide, privacy,
-// download, changelog). Unlike the (i18n) group, it does not load the legacy
-// Notion stylesheets — these pages share home.css as their design system.
+// Root layout for the redesigned English pages (home, FAQ, guide, privacy,
+// download, changelog). No legacy Notion stylesheet is loaded — these pages,
+// like every language's group, share home.css as their design system.
 // Source Serif Pro is loaded here for the Latin serif (--pc-serif); the
 // changelog lives in this group too, so every language's changelog gets it.
 // It is self-hosted (lib/fonts.js), so nothing in this <head> waits on
