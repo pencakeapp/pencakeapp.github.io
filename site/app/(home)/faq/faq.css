@@ -182,6 +182,16 @@
   white-space: nowrap;
 }
 
+/* Opt-in for a UI label too long to stay on one line in a narrow column
+   (the Spanish Google Drive item "Borrar los datos ocultos de la
+   aplicación" is ~230px wide, past a 320px phone's note box). It may wrap
+   between words; clone keeps the chip's padding and border on each line. */
+.pc-faq-list code.pc-code-long {
+  white-space: normal;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .pc-faq-item[open] .pc-faq-a {
     animation: pc-faq-reveal 0.3s cubic-bezier(0.2, 0.6, 0.2, 1);

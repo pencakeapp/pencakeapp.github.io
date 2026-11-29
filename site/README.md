@@ -46,12 +46,14 @@ app/
                   :lang(zh-CN) 규칙이 세리프 스택(본토 자형)과 줄바꿈을 바꿉니다.
                   본토에선 Google 이 막히므로 Noto Serif SC 는 Google 대신
                   public/assets/fonts/ 에서 로드(Source Serif Pro 는 전 언어 공통)
+  (es)/es/        리디자인된 스페인어 페이지 6종 — 같은 구성, <html lang="es">.
+                  라틴 문자라 CJK 줄바꿈 규칙·추가 웹폰트 없이 Source Serif Pro 만
   (i18n)/[lang]/  나머지 언어의 레거시 렌더 페이지 6종.
-                  전부 NOTION_LANGS(ko·ja·zh-tw·zh-cn 제외 5개)를 사용 — 언어가 리디자인되면
+                  전부 NOTION_LANGS(ko·ja·zh-tw·zh-cn·es 제외 4개)를 사용 — 언어가 리디자인되면
                   이 목록에서 빠지면서 레거시 라우트 생성이 멈춥니다
 components/       페이지 렌더러(SitePage)와 클라이언트 동작들.
                   리디자인 본문은 언어별로 <이름>En.js / <이름>Ko.js /
-                  <이름>Ja.js / <이름>ZhTw.js / <이름>ZhCn.js 로 나뉩니다
+                  <이름>Ja.js / <이름>ZhTw.js / <이름>ZhCn.js / <이름>Es.js 로 나뉩니다
                   (레이아웃은 공유, 카피·자산만 언어별)
   home/HomeEn.js  리디자인 홈 본문(히어로·스크린샷·특징·리뷰·CTA·문서 목차).
                   스크린샷: public/assets/images/appstore/ (앱스토어 원본 828px).
