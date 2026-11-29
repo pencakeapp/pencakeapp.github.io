@@ -27,9 +27,8 @@ app/
   (home)/         리디자인된 영어 페이지 전체(/, /faq/, /privacy/,
                   /guide/markdown/, /download/desktop/, /download/mobile/)와
                   /changelog/desktop/(?lang= 쿼리로 언어 선택 — 전 언어 공용).
-                  자체 레이아웃, home.css 를 공용 디자인 시스템으로 사용
-                  (Notion CSS 미사용). 페이지별 스타일은 faq/faq.css 처럼
-                  라우트 폴더에 둡니다
+                  자체 레이아웃, home.css 를 공용 디자인 시스템으로 사용.
+                  페이지별 스타일은 faq/faq.css 처럼 라우트 폴더에 둡니다
   (ko)/ko/        리디자인된 한국어 페이지 6종 — (home) 의 영어 페이지와 같은
                   구성(체인지로그는 전 언어 공용이라 제외). 자체 루트 레이아웃이
                   <html lang="ko"> 와 한글 세리프 웹폰트를 얹고, 스타일은
@@ -58,8 +57,8 @@ app/
   (id)/id/        리디자인된 인도네시아어 페이지 6종 — 같은 라틴 문자 구성, <html lang="id">.
                   (레거시 Notion 렌더 그룹 (i18n)/[lang]/ 은 마지막 언어(id)가
                   리디자인되면서 삭제 — 정적 export 는 페이지를 하나도 만들지 않는
-                  동적 라우트를 거부함. SitePage·lib/blocks.js 등 레거시 렌더러는
-                  남아 있지만 이제 어떤 라우트도 쓰지 않음)
+                  동적 라우트를 거부함. 레거시 렌더러(SitePage·NotionBehaviors·
+                  NotionStylesheets·lib/blocks.js)와 Notion CSS 도 이어서 삭제)
 components/       페이지 본문 컴포넌트와 클라이언트 동작들.
                   리디자인 본문은 언어별로 <이름>En.js / <이름>Ko.js /
                   <이름>Ja.js / <이름>ZhTw.js / <이름>ZhCn.js / <이름>Es.js / <이름>Pt.js / <이름>Fr.js / <이름>De.js / <이름>Id.js 로 나뉩니다
@@ -76,22 +75,20 @@ components/       페이지 본문 컴포넌트와 클라이언트 동작들.
                   faq/FaqDeepLinks.js 가 #해시 → <details> 열기+스크롤 처리
   pc/             리디자인 페이지 공용 컴포넌트(Kicker·Footer·TopNav).
                   Footer 는 path prop 으로 언어 링크를 페이지별로 생성
-  NotionBehaviors.js       (레거시 Notion 페이지용 — 현재 어떤 라우트도 안 씀)
   DownloadHandlers.js      PC 다운로드 링크(data-download) 클릭 처리
   MobileDownloadRedirect.js 홈의 모바일 다운로드 버튼 UA 분기
                            (`[data-download-mobile]` 버튼 — 히어로·CTA 두 곳에
-                            있어 위임 처리. 선택자의 `#downloadMobile` 은 레거시
-                            홈용으로, 지금은 해당 요소가 없음)
+                            있어 위임 처리)
   GoogleAnalytics.js       gtag 로더 (G-ZZNDMTFTKD)
   ChangelogApp.js          PC 버전 업데이트 기록 페이지
 content/<lang>/<page>.json  페이지별 메타(title·description·og·twitter·canonical·
-                  hreflang). 함께 들어 있는 본문 blocks 는 레거시 이관 흔적으로
-                  이제 어떤 페이지도 그리지 않음
+                  hreflang). 함께 들어 있는 나머지 — 본문 blocks·bodyTemplate·
+                  bodyClass, meta 의 cssLinks(이미 삭제된 Notion CSS 주소)·htmlClass·
+                  htmlLang·viewport — 는 레거시 이관 흔적으로 아무것도 읽지 않음
 lib/
   download.js     ★ PC 앱 버전 상수(MAC_VERSION/WIN_VERSION)와 다운로드 URL
   stores.js       ★ 모바일 스토어 URL·기기 판별·QR 리다이렉트 스크립트
   changelog-data.js ★ PC 버전 업데이트 기록 데이터
-  blocks.js       레거시 콘텐츠 블록 빌더 (현재 어떤 라우트도 안 씀)
   metadata.js     추출된 메타 → Next Metadata 매핑
   fonts.js        웹폰트 CSS 주소. Source Serif Pro(전 언어)·Noto Serif SC(간체)는
                   셀프 호스팅, 한글·일본어·번체 세리프는 Google Fonts
@@ -103,7 +100,7 @@ scripts/          extract.mjs(이관), make-qr.mjs(QR SVG 생성),
                   verify.mjs(out/ 점검 — 전 페이지 존재, anchors.json 에 고정한
                   레거시 블록 id 앵커, 앱이 여는 FAQ 딥링크(APP_DEEP_LINKS),
                   PC 다운로드 링크, 루트 파일), anchors.json(페이지별 앵커 스냅샷)
-public/           assets(css/images/fonts)·favicon·robots·sitemap·CNAME·검색엔진 인증 파일
+public/           assets(images/fonts)·favicon·robots·sitemap·CNAME·검색엔진 인증 파일
                   assets/fonts/ = 셀프 호스팅 웹폰트(Source Serif Pro·Noto Serif SC).
                   Google Fonts 파일 무수정 복사본 + url() 만 바꾼 CSS + OFL.txt.
                   본토에서 Google 렌더 차단으로 빈 화면이 되는 것을 막음(lib/fonts.js)
@@ -127,12 +124,13 @@ public/           assets(css/images/fonts)·favicon·robots·sitemap·CNAME·검
 
 ### 새 페이지 추가
 1. `content/<lang>/<새페이지>.json` 생성 — 기존 페이지 JSON을 복사해 `meta`(title,
-   description, og, hreflang, canonical)를 수정 (`blocks` 는 쓰이지 않음)
+   description, og, twitter, hreflang, canonical)를 수정 (`blocks` 와 meta 의
+   `cssLinks`·`htmlClass`·`viewport` 등 레거시 항목은 읽지 않으니 지워도 됨)
 2. 영어는 `app/(home)/<경로>/page.js`, 나머지 언어는 각 언어 그룹의
    `app/(<lang>)/<lang>/<경로>/page.js` 를 기존 라우트 파일 복사로 생성하고,
    본문은 언어별 컴포넌트(`components/<영역>/<이름><Lang>.js`)로 작성
 3. `public/sitemap.xml` 에 URL 추가, 관련 페이지 hreflang/언어 스위처 링크 갱신
-4. `scripts/verify.mjs` 의 `PAGES`·`REDESIGNED` 에 추가하고 빌드 후
+4. 새 경로를 `scripts/verify.mjs` 의 `PAGES` 에 추가하고 빌드 후
    `node scripts/verify.mjs --update-anchors` 로 앵커 스냅샷 갱신
 
 ### 앵커 ID (중요)

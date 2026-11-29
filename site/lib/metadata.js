@@ -1,5 +1,6 @@
-// Maps extracted head metadata to the Next.js Metadata API,
-// reproducing the legacy pages' title/description/OG/twitter/hreflang/canonical.
+// Maps the head metadata in content/<lang>/<page>.json (extracted from the
+// legacy pages) to the Next.js Metadata API: title, description, OG, twitter,
+// hreflang, canonical.
 export function buildMetadata(meta) {
   const languages = {};
   for (const { hreflang, href } of meta.hreflang || []) {
@@ -42,13 +43,3 @@ export function buildMetadata(meta) {
     other: Object.keys(other).length ? other : undefined,
   };
 }
-
-// Identical viewport across all legacy notion pages.
-export const notionViewport = {
-  width: "device-width",
-  height: "device-height",
-  initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
-  viewportFit: "cover",
-};

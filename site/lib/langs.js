@@ -12,21 +12,6 @@ export const ALL_LANGS = [DEFAULT_LANG, ...OTHER_LANGS];
 // removed when the last language (id) was redesigned — Next's static export
 // rejects a dynamic route that generates no pages.
 
-// <html lang> attribute value per language, as on the legacy pages.
-// (Defaults to the language key; only the zh variants need explicit casing.)
-export const HTML_LANG = {
-  en: "en",
-  ko: "ko",
-  ja: "ja",
-  "zh-cn": "zh-CN",
-  "zh-tw": "zh-TW",
-  de: "de",
-  es: "es",
-  pt: "pt",
-  fr: "fr",
-  id: "id",
-};
-
 export function langPrefix(lang) {
   return lang === DEFAULT_LANG ? "" : `/${lang}`;
 }
