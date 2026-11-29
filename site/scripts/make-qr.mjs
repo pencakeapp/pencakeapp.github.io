@@ -41,6 +41,10 @@ const TARGETS = [
     url: "https://pencake.app/pt/download/mobile/?qr=1",
     file: "../public/assets/images/pencake_qr_download_mobile_pt.svg",
   },
+  {
+    url: "https://pencake.app/fr/download/mobile/?qr=1",
+    file: "../public/assets/images/pencake_qr_download_mobile_fr.svg",
+  },
 ];
 
 for (const { url, file } of TARGETS) {

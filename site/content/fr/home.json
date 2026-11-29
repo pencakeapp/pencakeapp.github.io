@@ -3,11 +3,11 @@
     "htmlLang": "fr",
     "htmlClass": "notion-html",
     "title": "PenCake : appli d'écriture minimaliste — du journal au roman",
-    "description": "Une application d'écriture minimaliste et sans distraction pour le journal intime, les notes, l'écriture de romans et la fanfiction. Élégante, simple, et adoptée par plus de 2,8 M d'auteurs. Synchronisée sur toutes les plateformes.",
+    "description": "Une application d'écriture minimaliste et sans distraction pour le journal intime, les notes, l'écriture de romans et la fanfiction. Élégante et simple, avec plus de 2,8 millions de téléchargements dans le monde. Synchronisée sur toutes les plateformes.",
     "viewport": "width=device-width,height=device-height,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover",
     "og": {
       "title": "PenCake : appli d'écriture minimaliste — du journal au roman",
-      "description": "Une application d'écriture minimaliste et sans distraction pour le journal intime, les notes, l'écriture de romans et la fanfiction. Élégante, simple, et adoptée par plus de 2,8 M d'auteurs. Synchronisée sur toutes les plateformes.",
+      "description": "Une application d'écriture minimaliste et sans distraction pour le journal intime, les notes, l'écriture de romans et la fanfiction. Élégante et simple, avec plus de 2,8 millions de téléchargements dans le monde. Synchronisée sur toutes les plateformes.",
       "image": "https://pencake.app/assets/images/pencake_marketing.jpg",
       "url": "https://pencake.app/fr/",
       "type": "website",
@@ -27,9 +27,9 @@
     "twitter": {
       "card": "summary_large_image",
       "title": "PenCake : appli d'écriture minimaliste — du journal au roman",
-      "description": "Une écriture minimaliste et sans distraction pour les journaux, les notes, les romans et la fanfiction. Adoptée par plus de 2,8 M d'auteurs. Synchronisée partout.",
+      "description": "Une écriture minimaliste et sans distraction pour les journaux, les notes, les romans et la fanfiction. Plus de 2,8 millions de téléchargements dans le monde. Synchronisée partout.",
       "image": "https://pencake.app/assets/images/pencake_marketing.jpg",
-      "url": "https://pencake.app/"
+      "url": "https://pencake.app/fr/"
     },
     "appleMobileWebAppCapable": "yes",
     "formatDetection": "telephone=no",

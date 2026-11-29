@@ -3,11 +3,11 @@
     "htmlLang": "fr",
     "htmlClass": "notion-html",
     "title": "Application de bureau",
-    "description": "Télécharge l'application de bureau PenCake. Écris avec un design minimaliste, même sur ton ordinateur. Booste ta productivité et ta créativité. — Fonctionnalités · Guide d'utilisation · Raccourcis clavier",
+    "description": "Télécharge l'application de bureau PenCake. Écris dans une interface minimaliste, même sur ton ordinateur. Gagne en productivité et en créativité. — Fonctionnalités · Guide d'utilisation · Raccourcis clavier",
     "viewport": "width=device-width,height=device-height,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover",
     "og": {
       "title": "PenCake pour ordinateur",
-      "description": "Télécharge l'application de bureau PenCake. Écris avec un design minimaliste, même sur ton ordinateur. Booste ta productivité et ta créativité. — Fonctionnalités · Guide d'utilisation · Raccourcis clavier",
+      "description": "Télécharge l'application de bureau PenCake. Écris dans une interface minimaliste, même sur ton ordinateur. Gagne en productivité et en créativité. — Fonctionnalités · Guide d'utilisation · Raccourcis clavier",
       "image": "https://pencake.app/assets/images/pencake_marketing.jpg",
       "url": "https://pencake.app/fr/download/desktop/",
       "type": "website",
@@ -27,9 +27,9 @@
     "twitter": {
       "card": "summary_large_image",
       "title": "PenCake pour ordinateur",
-      "description": "Télécharge l'application de bureau PenCake. Écris avec un design minimaliste, même sur ton ordinateur. Booste ta productivité et ta créativité. — Fonctionnalités · Guide d'utilisation · Raccourcis clavier",
+      "description": "Télécharge l'application de bureau PenCake. Écris dans une interface minimaliste, même sur ton ordinateur. Gagne en productivité et en créativité. — Fonctionnalités · Guide d'utilisation · Raccourcis clavier",
       "image": "https://pencake.app/assets/images/pencake_marketing.jpg",
-      "url": "https://pencake.app/download/desktop/"
+      "url": "https://pencake.app/fr/download/desktop/"
     },
     "appleMobileWebAppCapable": "yes",
     "formatDetection": "telephone=no",

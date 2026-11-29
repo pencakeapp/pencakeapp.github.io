@@ -29,7 +29,7 @@
       "title": "PenCake pour mobile",
       "description": "Télécharge l'appli mobile PenCake. Concentre-toi entièrement sur ton histoire grâce à un design minimaliste. Trouve l'inspiration et stimule ta créativité. — Disponible sur iOS et Android · Synchronisation prise en charge",
       "image": "https://pencake.app/assets/images/pencake_marketing.jpg",
-      "url": "https://pencake.app/download/mobile/"
+      "url": "https://pencake.app/fr/download/mobile/"
     },
     "appleMobileWebAppCapable": "yes",
     "formatDetection": "telephone=no",

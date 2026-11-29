@@ -67,6 +67,12 @@ const REDESIGNED = new Set([
   "pt/guide/markdown/index.html",
   "pt/download/desktop/index.html",
   "pt/download/mobile/index.html",
+  "fr/index.html",
+  "fr/faq/index.html",
+  "fr/privacy/index.html",
+  "fr/guide/markdown/index.html",
+  "fr/download/desktop/index.html",
+  "fr/download/mobile/index.html",
 ]);
 const PAGES = [
   "index.html",
