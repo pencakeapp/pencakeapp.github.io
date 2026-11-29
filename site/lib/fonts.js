@@ -26,3 +26,9 @@ export const JA_SERIF_FONT_CSS =
 // full-width punctuation centered in the em box, as Taiwan typesetting does.
 export const ZH_TW_SERIF_FONT_CSS =
   "https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&display=swap";
+
+// Simplified Chinese serif — Noto Serif SC (used for Han characters on the
+// Mainland China pages). Its glyphs follow the Mainland standard forms and
+// set the full-width punctuation low in the em box, as GB typesetting does.
+export const ZH_CN_SERIF_FONT_CSS =
+  "https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap";

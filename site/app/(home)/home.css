@@ -19,12 +19,12 @@
   --pc-band: #fcfdff;
   --pc-cream: #faf8f4;
   /* Serif stack. "Source Serif Pro" (Latin) is a webfont loaded by the
-     (home)/(ko)/(ja)/(zh-tw) layouts; the Latin system serifs after it are
+     (home)/(ko)/(ja)/(zh-tw)/(zh-cn) layouts; the Latin system serifs after it are
      fallbacks while it loads or where it isn't loaded. Hangul never resolves
      in the Latin faces, so it falls through to "Noto Serif KR" (webfont on
-     the Korean pages) and then the local Korean fallbacks. The Japanese and
-     Taiwan pages swap in their own stacks (see .pc-body:lang(ja) and
-     .pc-body:lang(zh-TW) below).
+     the Korean pages) and then the local Korean fallbacks. The Japanese,
+     Taiwan and Mainland China pages swap in their own stacks (see
+     .pc-body:lang(ja), :lang(zh-TW) and :lang(zh-CN) below).
 
      To revert to the original system-font serif (no webfont), remove
      "Source Serif Pro" here and stop loading EN_SERIF_FONT_CSS in the
@@ -66,7 +66,8 @@ a {
    pages. */
 .pc-body:lang(ko) .pc-hero h1,
 .pc-body:lang(ja) .pc-hero h1,
-.pc-body:lang(zh-TW) .pc-hero h1 {
+.pc-body:lang(zh-TW) .pc-hero h1,
+.pc-body:lang(zh-CN) .pc-hero h1 {
   line-height: 1.65;
 }
 
@@ -75,7 +76,9 @@ a {
 .pc-body:lang(ja) .pc-section h2,
 .pc-body:lang(ja) .pc-cta h2,
 .pc-body:lang(zh-TW) .pc-section h2,
-.pc-body:lang(zh-TW) .pc-cta h2 {
+.pc-body:lang(zh-TW) .pc-cta h2,
+.pc-body:lang(zh-CN) .pc-section h2,
+.pc-body:lang(zh-CN) .pc-cta h2 {
   line-height: 1.7;
 }
 
@@ -100,9 +103,9 @@ a {
    (webfont on the Taiwan pages) and the Traditional Chinese Ming faces —
    never to the Korean or Japanese serifs, whose Han glyphs take Korean or
    Japanese forms and whose full-width "，" "。" sit low in the em box
-   rather than centered, as Taiwan sets them. The sans stack names the Traditional
-   Chinese system faces so Windows doesn't pick a Simplified or Japanese
-   fallback. */
+   rather than centered, as Taiwan sets them. The sans stack names the
+   Traditional Chinese system faces so Windows doesn't pick a Simplified or
+   Japanese fallback. */
 .pc-body:lang(zh-TW) {
   --pc-serif:
     "Source Serif Pro", "Iowan Old Style", "Palatino Linotype", Palatino,
@@ -111,6 +114,26 @@ a {
   --pc-sans:
     ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
     "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", Helvetica,
+    "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji",
+    "Segoe UI Symbol";
+  line-break: strict;
+}
+
+/* Simplified Chinese (Mainland China): the serif falls through to Noto
+   Serif SC (webfont on the Mainland pages) and the Simplified Chinese Song
+   faces — never to the Korean, Japanese or Traditional Chinese serifs,
+   whose Han glyphs follow other standards. Mainland typesetting sets
+   "，" "。" low in the em box, as Noto Serif SC does. The sans stack names
+   the Simplified Chinese system faces so Windows doesn't pick a Traditional
+   Chinese or Japanese fallback. */
+.pc-body:lang(zh-CN) {
+  --pc-serif:
+    "Source Serif Pro", "Iowan Old Style", "Palatino Linotype", Palatino,
+    Georgia, "Times New Roman", "Noto Serif SC", "Songti SC", STSong, SimSun,
+    "Noto Serif CJK SC", serif;
+  --pc-sans:
+    ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "PingFang SC", "Noto Sans SC", "Microsoft YaHei", Helvetica,
     "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji",
     "Segoe UI Symbol";
   line-break: strict;
@@ -127,6 +150,8 @@ a {
 .pc-body:lang(ja)
   :is(h1, h2, h3, .pc-hero-sub, .pc-lead, .pc-rating, .pc-cta-sub, .pc-feature p, .pc-finenote),
 .pc-body:lang(zh-TW)
+  :is(h1, h2, h3, .pc-hero-sub, .pc-lead, .pc-rating, .pc-cta-sub, .pc-feature p, .pc-finenote),
+.pc-body:lang(zh-CN)
   :is(h1, h2, h3, .pc-hero-sub, .pc-lead, .pc-rating, .pc-cta-sub, .pc-feature p, .pc-finenote) {
   word-break: keep-all;
   overflow-wrap: anywhere;
@@ -140,7 +165,8 @@ a {
    runs a few pixels past the row's edge, as the English and Korean rows
    already do. */
 .pc-body:lang(ja) .pc-toc-label,
-.pc-body:lang(zh-TW) .pc-toc-label {
+.pc-body:lang(zh-TW) .pc-toc-label,
+.pc-body:lang(zh-CN) .pc-toc-label {
   word-break: keep-all;
   overflow-wrap: break-word;
 }
@@ -148,7 +174,8 @@ a {
 /* summary adds one type selector, so this outranks the keep-all rule
    above — (0,3,2) vs (0,3,1) — whatever order the two end up in. */
 .pc-body:lang(ja) .pc-faq-item summary h3,
-.pc-body:lang(zh-TW) .pc-faq-item summary h3 {
+.pc-body:lang(zh-TW) .pc-faq-item summary h3,
+.pc-body:lang(zh-CN) .pc-faq-item summary h3 {
   word-break: normal;
   overflow-wrap: normal;
 }
@@ -161,9 +188,26 @@ a {
     "Noto Serif CJK JP", serif;
 }
 
-/* Same for Taiwan Chinese, which centers "……" and "——" in the em box. */
+/* Same for Chinese, which centers "……" and "——" in the em box — in the
+   Taiwan serif by default, in the Mainland one on the zh-CN pages. */
 .pc-zh-punct {
   font-family: "Noto Serif TC", "Songti TC", PMingLiU, "Noto Serif CJK TC", serif;
+}
+
+.pc-body:lang(zh-CN) .pc-zh-punct {
+  font-family: "Noto Serif SC", "Songti SC", STSong, SimSun, "Noto Serif CJK SC",
+    serif;
+}
+
+/* Mainland quotes “” are full-width, but the Latin faces at the head of both
+   stacks (Source Serif Pro; SF / Segoe UI) draw them half-width. In serif
+   text they go in .pc-zh-punct (Noto Serif SC draws them full-width); in
+   sans text they go in .pc-zh-punct-sans, which hands them to the Chinese
+   system sans and asks for its full-width forms (PingFang SC and Noto Sans
+   SC draw them proportional by default). */
+.pc-body:lang(zh-CN) .pc-zh-punct-sans {
+  font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  font-feature-settings: "fwid";
 }
 
 /* ——— Hero ——— */

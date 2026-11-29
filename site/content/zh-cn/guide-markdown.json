@@ -2,7 +2,7 @@
   "meta": {
     "htmlLang": "zh-CN",
     "htmlClass": "notion-html",
-    "title": "设置文本的格式",
+    "title": "设置文本格式",
     "description": "PenCake 是一款支持 Markdown 格式的极简笔记应用。本指南将介绍如何在 PenCake 中使用 Markdown。通过多样的格式，让你的故事与想法完整呈现。",
     "viewport": "width=device-width,height=device-height,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover",
     "og": {
