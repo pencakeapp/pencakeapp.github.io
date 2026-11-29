@@ -6,12 +6,11 @@ export const DEFAULT_LANG = "en";
 export const OTHER_LANGS = ["ko", "ja", "zh-cn", "zh-tw", "de", "es", "pt", "fr", "id"];
 export const ALL_LANGS = [DEFAULT_LANG, ...OTHER_LANGS];
 
-// Languages still rendered from the legacy Notion export by the (i18n)
-// group. A language leaves this list when its pages are redesigned
-// (en lives at the root; ko, ja, zh-tw, zh-cn, es, pt, fr and de have their
-// own redesigned route groups).
-const REDESIGNED_LANGS = new Set(["ko", "ja", "zh-tw", "zh-cn", "es", "pt", "fr", "de"]);
-export const NOTION_LANGS = OTHER_LANGS.filter((lang) => !REDESIGNED_LANGS.has(lang));
+// Every language now has its own redesigned route group (en at the root,
+// the others under app/(<lang>)/<lang>/). The legacy (i18n) group that
+// rendered the Notion export, and the NOTION_LANGS list that fed it, were
+// removed when the last language (id) was redesigned — Next's static export
+// rejects a dynamic route that generates no pages.
 
 // <html lang> attribute value per language, as on the legacy pages.
 // (Defaults to the language key; only the zh variants need explicit casing.)

@@ -29,7 +29,7 @@
       "title": "Format Teks di PenCake",
       "description": "PenCake adalah aplikasi catatan minimalis yang mendukung pemformatan Markdown. Panduan ini menunjukkan cara menggunakan Markdown di PenCake. Tuangkan pikiran dan ceritamu sepenuhnya dengan pemformatan yang fleksibel.",
       "image": "https://pencake.app/assets/images/pencake_marketing.jpg",
-      "url": "https://pencake.app/guide/markdown/"
+      "url": "https://pencake.app/id/guide/markdown/"
     },
     "appleMobileWebAppCapable": "yes",
     "formatDetection": "telephone=no",

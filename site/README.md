@@ -54,12 +54,14 @@ app/
                   ; ! ? % 앞과 « » 안쪽은 좁은 줄바꿈 없는 공백(U+202F — Source Serif Pro 에
                   글리프가 없어 이 공백만 다음 폰트로 그려짐), : 앞은 U+00A0
   (de)/de/        리디자인된 독일어 페이지 6종 — 같은 라틴 문자 구성, <html lang="de">.
-  (i18n)/[lang]/  나머지 언어의 레거시 렌더 페이지 6종.
-                  전부 NOTION_LANGS(ko·ja·zh-tw·zh-cn·es·pt·fr·de 제외 1개: id)를 사용 — 언어가 리디자인되면
-                  이 목록에서 빠지면서 레거시 라우트 생성이 멈춥니다
+  (id)/id/        리디자인된 인도네시아어 페이지 6종 — 같은 라틴 문자 구성, <html lang="id">.
+                  (레거시 Notion 렌더 그룹 (i18n)/[lang]/ 은 마지막 언어(id)가
+                  리디자인되면서 삭제 — 정적 export 는 페이지를 하나도 만들지 않는
+                  동적 라우트를 거부함. SitePage·lib/blocks.js 등 레거시 렌더러는
+                  남아 있지만 이제 어떤 라우트도 쓰지 않음)
 components/       페이지 렌더러(SitePage)와 클라이언트 동작들.
                   리디자인 본문은 언어별로 <이름>En.js / <이름>Ko.js /
-                  <이름>Ja.js / <이름>ZhTw.js / <이름>ZhCn.js / <이름>Es.js / <이름>Pt.js / <이름>Fr.js / <이름>De.js 로 나뉩니다
+                  <이름>Ja.js / <이름>ZhTw.js / <이름>ZhCn.js / <이름>Es.js / <이름>Pt.js / <이름>Fr.js / <이름>De.js / <이름>Id.js 로 나뉩니다
                   (레이아웃은 공유, 카피·자산만 언어별)
   home/HomeEn.js  리디자인 홈 본문(히어로·스크린샷·특징·리뷰·CTA·문서 목차).
                   스크린샷: public/assets/images/appstore/ (앱스토어 원본 828px).
@@ -132,10 +134,9 @@ public/           assets(css/images/fonts)·favicon·robots·sitemap·CNAME·검
 ### 새 페이지 추가
 1. `content/<lang>/<새페이지>.json` 생성 — 기존 페이지 JSON을 복사해 `meta`(title,
    description, og, hreflang, canonical)와 `blocks` 수정이 가장 쉬움
-2. 영어는 `app/(home)/<경로>/page.js`, 나머지 언어는
-   `app/(i18n)/[lang]/<경로>/page.js` 를 기존 라우트 파일 복사로 생성
-   (pageKey만 변경). `(home)` 은 리디자인 디자인 시스템이므로 레거시 마크업을
-   그대로 쓰려면 `SitePage` 를 렌더하지 말고 `(i18n)` 쪽 패턴을 따르세요
+2. 영어는 `app/(home)/<경로>/page.js`, 나머지 언어는 각 언어 그룹의
+   `app/(<lang>)/<lang>/<경로>/page.js` 를 기존 라우트 파일 복사로 생성하고,
+   본문은 언어별 컴포넌트(`components/<영역>/<이름><Lang>.js`)로 작성
 3. `public/sitemap.xml` 에 URL 추가, 관련 페이지 hreflang/언어 스위처 링크 갱신
 
 ### FAQ 앵커 ID (중요)

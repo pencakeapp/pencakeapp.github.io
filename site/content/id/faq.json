@@ -2,11 +2,11 @@
   "meta": {
     "htmlLang": "id",
     "htmlClass": "notion-html",
-    "title": "FAQ",
+    "title": "Pertanyaan Umum (FAQ)",
     "description": "Temukan jawaban atas pertanyaan yang sering diajukan tentang PenCake. Selesaikan dengan cepat pertanyaanmu seputar penggunaan, sinkronisasi, Premium, dan lainnya.",
     "viewport": "width=device-width,height=device-height,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover",
     "og": {
-      "title": "FAQ PenCake",
+      "title": "Pertanyaan Umum (FAQ) PenCake",
       "description": "Temukan jawaban atas pertanyaan yang sering diajukan tentang PenCake. Selesaikan dengan cepat pertanyaanmu seputar penggunaan, sinkronisasi, Premium, dan lainnya.",
       "image": "https://pencake.app/assets/images/pencake_marketing.jpg",
       "url": "https://pencake.app/id/faq/",
@@ -26,10 +26,10 @@
     },
     "twitter": {
       "card": "summary_large_image",
-      "title": "FAQ PenCake",
+      "title": "Pertanyaan Umum (FAQ) PenCake",
       "description": "Temukan jawaban atas pertanyaan yang sering diajukan tentang PenCake. Selesaikan dengan cepat pertanyaanmu seputar penggunaan, sinkronisasi, Premium, dan lainnya.",
       "image": "https://pencake.app/assets/images/pencake_marketing.jpg",
-      "url": "https://pencake.app/faq/"
+      "url": "https://pencake.app/id/faq/"
     },
     "appleMobileWebAppCapable": "yes",
     "formatDetection": "telephone=no",

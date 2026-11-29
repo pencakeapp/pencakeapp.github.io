@@ -3,11 +3,11 @@
     "htmlLang": "id",
     "htmlClass": "notion-html",
     "title": "PenCake: Aplikasi Menulis Minimalis — Dari Jurnal hingga Novel",
-    "description": "Aplikasi menulis minimalis dan bebas gangguan untuk jurnal, catatan, penulisan novel, dan fanfiksi. Elegan, sederhana, dan dicintai lebih dari 2,8 juta penulis. Tersinkronisasi di semua platform.",
+    "description": "Aplikasi menulis minimalis dan bebas gangguan untuk jurnal, catatan, penulisan novel, dan fanfiksi. Elegan dan sederhana, dengan lebih dari 2,8 juta unduhan di seluruh dunia. Tersinkronisasi di semua platform.",
     "viewport": "width=device-width,height=device-height,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover",
     "og": {
       "title": "PenCake: Aplikasi Menulis Minimalis — Dari Jurnal hingga Novel",
-      "description": "Aplikasi menulis minimalis dan bebas gangguan untuk jurnal, catatan, penulisan novel, dan fanfiksi. Elegan, sederhana, dan dicintai lebih dari 2,8 juta penulis. Tersinkronisasi di semua platform.",
+      "description": "Aplikasi menulis minimalis dan bebas gangguan untuk jurnal, catatan, penulisan novel, dan fanfiksi. Elegan dan sederhana, dengan lebih dari 2,8 juta unduhan di seluruh dunia. Tersinkronisasi di semua platform.",
       "image": "https://pencake.app/assets/images/pencake_marketing.jpg",
       "url": "https://pencake.app/id/",
       "type": "website",
@@ -27,9 +27,9 @@
     "twitter": {
       "card": "summary_large_image",
       "title": "PenCake: Aplikasi Menulis Minimalis — Dari Jurnal hingga Novel",
-      "description": "Menulis minimalis dan bebas gangguan untuk jurnal, catatan, novel, dan fanfiksi. Dicintai lebih dari 2,8 juta penulis. Tersinkronisasi di mana saja.",
+      "description": "Menulis minimalis dan bebas gangguan untuk jurnal, catatan, novel, dan fanfiksi. Lebih dari 2,8 juta unduhan di seluruh dunia. Tersinkronisasi di mana saja.",
       "image": "https://pencake.app/assets/images/pencake_marketing.jpg",
-      "url": "https://pencake.app/"
+      "url": "https://pencake.app/id/"
     },
     "appleMobileWebAppCapable": "yes",
     "formatDetection": "telephone=no",

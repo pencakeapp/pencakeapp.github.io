@@ -2,12 +2,12 @@
   "meta": {
     "htmlLang": "id",
     "htmlClass": "notion-html",
-    "title": "Aplikasi Mobile",
-    "description": "Unduh Aplikasi Mobile PenCake. Fokus sepenuhnya pada ceritamu dengan desain minimalis. Dapatkan inspirasi dan tingkatkan kreativitasmu. — Tersedia di iOS dan Android · Mendukung sinkronisasi",
+    "title": "Aplikasi Seluler",
+    "description": "Unduh Aplikasi Seluler PenCake. Fokus sepenuhnya pada ceritamu dengan desain minimalis. Temukan inspirasi dan tingkatkan kreativitasmu. — Tersedia di iOS dan Android · Mendukung sinkronisasi",
     "viewport": "width=device-width,height=device-height,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover",
     "og": {
-      "title": "Aplikasi Mobile PenCake",
-      "description": "Unduh Aplikasi Mobile PenCake. Fokus sepenuhnya pada ceritamu dengan desain minimalis. Dapatkan inspirasi dan tingkatkan kreativitasmu. — Tersedia di iOS dan Android · Mendukung sinkronisasi",
+      "title": "Aplikasi Seluler PenCake",
+      "description": "Unduh Aplikasi Seluler PenCake. Fokus sepenuhnya pada ceritamu dengan desain minimalis. Temukan inspirasi dan tingkatkan kreativitasmu. — Tersedia di iOS dan Android · Mendukung sinkronisasi",
       "image": "https://pencake.app/assets/images/pencake_marketing.jpg",
       "url": "https://pencake.app/id/download/mobile/",
       "type": "website",
@@ -26,10 +26,10 @@
     },
     "twitter": {
       "card": "summary_large_image",
-      "title": "Aplikasi Mobile PenCake",
-      "description": "Unduh Aplikasi Mobile PenCake. Fokus sepenuhnya pada ceritamu dengan desain minimalis. Dapatkan inspirasi dan tingkatkan kreativitasmu. — Tersedia di iOS dan Android · Mendukung sinkronisasi",
+      "title": "Aplikasi Seluler PenCake",
+      "description": "Unduh Aplikasi Seluler PenCake. Fokus sepenuhnya pada ceritamu dengan desain minimalis. Temukan inspirasi dan tingkatkan kreativitasmu. — Tersedia di iOS dan Android · Mendukung sinkronisasi",
       "image": "https://pencake.app/assets/images/pencake_marketing.jpg",
-      "url": "https://pencake.app/download/mobile/"
+      "url": "https://pencake.app/id/download/mobile/"
     },
     "appleMobileWebAppCapable": "yes",
     "formatDetection": "telephone=no",
