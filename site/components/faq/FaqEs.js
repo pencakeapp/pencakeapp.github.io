@@ -146,7 +146,7 @@ const SECTIONS = [
             cambios que ha tenido el artículo y, si lo necesitas, volver a una
             versión anterior. El historial de cambios se conserva durante
             3&nbsp;días en la versión gratuita y 90&nbsp;días en la versión
-            Prémium.
+            Premium.
           </p>
         ),
       },
@@ -227,7 +227,7 @@ const SECTIONS = [
   {
     id: "f91d4fecba3149b6a02248f158e8d0ad",
     numeral: "III",
-    title: "Restaurar Prémium",
+    title: "Restaurar Premium",
     items: [
       {
         id: "172e4d864b2c42089da59e726e8998bb",
@@ -247,7 +247,7 @@ const SECTIONS = [
               Si cambias de Android a iPhone (o al revés), ten en cuenta que las
               compras no se pueden transferir entre plataformas, porque las
               tiendas de aplicaciones son distintas. Aun así, si usas la
-              sincronización, podrás seguir usando Prémium en tu nuevo
+              sincronización, podrás seguir usando Premium en tu nuevo
               dispositivo sin volver a comprarlo.
             </p>
           </>
@@ -255,21 +255,21 @@ const SECTIONS = [
       },
       {
         id: "eac05a6c4ad04aebbb320541e5e94fef",
-        q: "Compré Prémium. ¿Tengo que comprarlo otra vez para cada dispositivo?",
+        q: "Compré Premium. ¿Tengo que comprarlo otra vez para cada dispositivo?",
         a: (
           <>
             <p>
               No. Si usas la función de sincronización de la app, se sincronizan
-              no solo tus artículos, sino también tu estado Prémium. Al vincular
+              no solo tus artículos, sino también tu estado Premium. Al vincular
               tu dispositivo actual con otro mediante la sincronización, puedes
-              usar Prémium en todos tus dispositivos sin volver a comprarlo.
+              usar Premium en todos tus dispositivos sin volver a comprarlo.
             </p>
             <p>
-              Aunque no uses la sincronización, puedes restaurar Prémium sin
+              Aunque no uses la sincronización, puedes restaurar Premium sin
               pagar de nuevo entre dispositivos Android, o entre dispositivos
               Apple, con la función de restaurar compra. Para hacerlo, ve a{" "}
               <code>Menú</code> &gt; <code>Configuración</code> &gt;{" "}
-              <code>Prémium</code> y toca el botón <code>Restaurar</code> en la
+              <code>Premium</code> y toca el botón <code>Restaurar</code> en la
               esquina superior derecha.
             </p>
           </>
@@ -277,14 +277,14 @@ const SECTIONS = [
       },
       {
         id: "02563b61e4a5438ab30d049c3e5bdcf2",
-        q: "Compré Prémium en Android. ¿Tengo que comprarlo otra vez en iPhone?",
+        q: "Compré Premium en Android. ¿Tengo que comprarlo otra vez en iPhone?",
         a: (
           <>
             <p>
               No. Si usas la función de sincronización de la app, conservas
-              tanto tus artículos como tu estado Prémium. Al vincular tu
+              tanto tus artículos como tu estado Premium. Al vincular tu
               dispositivo actual con el nuevo mediante la sincronización, puedes
-              usar Prémium en todas las plataformas sin volver a comprarlo. Sin
+              usar Premium en todas las plataformas sin volver a comprarlo. Sin
               embargo, si ya te deshiciste de tu dispositivo anterior sin
               sincronizar, las compras no se pueden transferir entre
               plataformas, porque las tiendas de aplicaciones son distintas. En
@@ -296,14 +296,14 @@ const SECTIONS = [
       },
       {
         id: "bb18d64f8119409facaf7b676197dc89",
-        q: "Compré Prémium en iPhone. ¿Tengo que comprarlo otra vez en Android?",
+        q: "Compré Premium en iPhone. ¿Tengo que comprarlo otra vez en Android?",
         a: (
           <>
             <p>
               No. Si usas la función de sincronización de la app, conservas
-              tanto tus artículos como tu estado Prémium. Al vincular tu
+              tanto tus artículos como tu estado Premium. Al vincular tu
               dispositivo actual con el nuevo mediante la sincronización, puedes
-              usar Prémium en todas las plataformas sin volver a comprarlo. Sin
+              usar Premium en todas las plataformas sin volver a comprarlo. Sin
               embargo, si ya te deshiciste de tu dispositivo anterior sin
               sincronizar, las compras no se pueden transferir entre
               plataformas, porque las tiendas de aplicaciones son distintas. En
@@ -461,7 +461,7 @@ const SECTIONS = [
               Ten en cuenta que todavía es una versión preliminar, así que es
               posible que algunas funciones aún no estén del todo
               implementadas. Además, la app de escritorio es solo para usuarios
-              Prémium, aunque los usuarios de la versión gratuita pueden
+              Premium, aunque los usuarios de la versión gratuita pueden
               probarla con funciones limitadas.
             </p>
           </>
@@ -530,7 +530,7 @@ export default function FaqEs() {
           <Kicker>Ayuda</Kicker>
           <h1>Preguntas frecuentes</h1>
           <p className="pc-hero-sub">
-            Todo sobre privacidad, uso diario, Prémium y sincronización, con
+            Todo sobre privacidad, uso diario, Premium y sincronización, con
             respuestas de quienes hacemos PenCake.
           </p>
         </header>

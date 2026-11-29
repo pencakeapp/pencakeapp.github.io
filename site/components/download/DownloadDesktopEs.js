@@ -166,7 +166,7 @@ export default function DownloadDesktopEs() {
                 />
               </span>
               <p>
-                La versión de escritorio es un servicio para usuarios Prémium.
+                La versión de escritorio es un servicio para usuarios Premium.
                 (Con la versión gratuita solo puedes probar funciones
                 limitadas.)
               </p>
@@ -224,17 +224,17 @@ export default function DownloadDesktopEs() {
           <div className="pc-prose">
             <p>
               La versión de escritorio de PenCake es un servicio para usuarios
-              Prémium.
+              Premium.
             </p>
             <p>Los usuarios de la versión gratuita tienen estas limitaciones:</p>
             <ul>
               <li>No se pueden guardar artículos</li>
               <li>No hay sincronización automática</li>
             </ul>
-            <p>Puedes comprar Prémium en la versión móvil.</p>
+            <p>Puedes comprar Premium en la versión móvil.</p>
             <p>
               Después de la compra, configura la sincronización en este orden:
-              versión móvil → versión de escritorio. Así se activará Prémium en
+              versión móvil → versión de escritorio. Así se activará Premium en
               la versión de escritorio.
             </p>
             <p>

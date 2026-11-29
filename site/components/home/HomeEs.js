@@ -6,7 +6,9 @@ import Kicker from "@/components/pc/Kicker";
 // Redesigned Spanish landing page — the same layout and copy as HomeEn,
 // rewritten in natural Spanish for a Latin American and Spanish readership
 // (the informal "tú" of the app's Spanish locale, the app's terms: historia,
-// artículo, Prémium). Spanish is set in Latin type, so none of the CJK
+// artículo). The paid plan is "Premium" without an accent: it is a product
+// name, like Spotify Premium or YouTube Premium, and the other languages
+// keep it unchanged too. Spanish is set in Latin type, so none of the CJK
 // phrase-break machinery of the Japanese and Chinese pages is needed.
 
 // 항목마다 .webp 와 .jpg 가 짝으로 존재한다 — 둘 다 `npm run screenshots`
@@ -78,7 +80,7 @@ const REVIEWS = [
   {
     title: "Mi favorita desde hace años",
     date: "vie., 10 de jul. de 2026",
-    body: "La uso desde hace casi siete años y, en los últimos, con la versión Prémium, sincronizada con mi PC. He probado muchísimas apps, pero esta es, sin duda, mi favorita. Su diseño sencillo y bonito me da muchas ganas de escribir. Y, por supuesto, también funciona muy bien como app de notas. Me encantaría que en una próxima actualización se pudieran reordenar libremente los artículos dentro de una historia.",
+    body: "La uso desde hace casi siete años y, en los últimos, con la versión Premium, sincronizada con mi PC. He probado muchísimas apps, pero esta es, sin duda, mi favorita. Su diseño sencillo y bonito me da muchas ganas de escribir. Y, por supuesto, también funciona muy bien como app de notas. Me encantaría que en una próxima actualización se pudieran reordenar libremente los artículos dentro de una historia.",
     source: "Japón",
     stars: 5,
   },
@@ -214,7 +216,7 @@ export default function HomeEs() {
             <p className="pc-finenote">
               Algunas funciones —la sincronización automática, la versión de
               escritorio, los temas y las fuentes avanzadas— forman parte de
-              PenCake Prémium. Por ahora, Markdown admite negrita, cursiva,
+              PenCake Premium. Por ahora, Markdown admite negrita, cursiva,
               subrayado, tachado, resaltado, encabezados y líneas horizontales.
             </p>
           </div>

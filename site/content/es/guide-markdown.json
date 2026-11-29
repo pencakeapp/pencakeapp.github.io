@@ -2,7 +2,7 @@
   "meta": {
     "htmlLang": "es",
     "htmlClass": "notion-html",
-    "title": "Dar formato a texto",
+    "title": "Dar formato al texto",
     "description": "PenCake es una aplicación minimalista de notas que admite formato Markdown. En esta guía te mostramos cómo usar Markdown en PenCake. Captura tus pensamientos e historias por completo con un formato flexible.",
     "viewport": "width=device-width,height=device-height,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover",
     "og": {
