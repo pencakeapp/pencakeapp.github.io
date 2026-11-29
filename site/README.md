@@ -48,12 +48,14 @@ app/
                   public/assets/fonts/ 에서 로드(Source Serif Pro 는 전 언어 공통)
   (es)/es/        리디자인된 스페인어 페이지 6종 — 같은 구성, <html lang="es">.
                   라틴 문자라 CJK 줄바꿈 규칙·추가 웹폰트 없이 Source Serif Pro 만
+  (pt)/pt/        리디자인된 포르투갈어(브라질) 페이지 6종 — 스페인어와 같은 라틴 문자 구성,
+                  <html lang="pt">.
   (i18n)/[lang]/  나머지 언어의 레거시 렌더 페이지 6종.
-                  전부 NOTION_LANGS(ko·ja·zh-tw·zh-cn·es 제외 4개)를 사용 — 언어가 리디자인되면
+                  전부 NOTION_LANGS(ko·ja·zh-tw·zh-cn·es·pt 제외 3개)를 사용 — 언어가 리디자인되면
                   이 목록에서 빠지면서 레거시 라우트 생성이 멈춥니다
 components/       페이지 렌더러(SitePage)와 클라이언트 동작들.
                   리디자인 본문은 언어별로 <이름>En.js / <이름>Ko.js /
-                  <이름>Ja.js / <이름>ZhTw.js / <이름>ZhCn.js / <이름>Es.js 로 나뉩니다
+                  <이름>Ja.js / <이름>ZhTw.js / <이름>ZhCn.js / <이름>Es.js / <이름>Pt.js 로 나뉩니다
                   (레이아웃은 공유, 카피·자산만 언어별)
   home/HomeEn.js  리디자인 홈 본문(히어로·스크린샷·특징·리뷰·CTA·문서 목차).
                   스크린샷: public/assets/images/appstore/ (앱스토어 원본 828px).
