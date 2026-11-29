@@ -43,7 +43,9 @@ app/
                   제목 줄바꿈(<wbr> 구 단위)을 바꿉니다
   (zh-cn)/zh-cn/  리디자인된 간체 중국어(중국 본토) 페이지 6종 — (zh-tw) 와 같은
                   구성. <html lang="zh-CN"> + Noto Serif SC 웹폰트, home.css 의
-                  :lang(zh-CN) 규칙이 세리프 스택(본토 자형)과 줄바꿈을 바꿉니다
+                  :lang(zh-CN) 규칙이 세리프 스택(본토 자형)과 줄바꿈을 바꿉니다.
+                  본토에선 Google 이 막히므로 Noto Serif SC 는 Google 대신
+                  public/assets/fonts/ 에서 로드(Source Serif Pro 는 전 언어 공통)
   (i18n)/[lang]/  나머지 언어의 레거시 렌더 페이지 6종.
                   전부 NOTION_LANGS(ko·ja·zh-tw·zh-cn 제외 5개)를 사용 — 언어가 리디자인되면
                   이 목록에서 빠지면서 레거시 라우트 생성이 멈춥니다
@@ -78,6 +80,8 @@ lib/
   changelog-data.js ★ PC 버전 업데이트 기록 데이터
   blocks.js       새 콘텐츠 블록 빌더 (callout·heading·text·bullet·image…)
   metadata.js     추출된 메타 → Next Metadata 매핑
+  fonts.js        웹폰트 CSS 주소. Source Serif Pro(전 언어)·Noto Serif SC(간체)는
+                  셀프 호스팅, 한글·일본어·번체 세리프는 Google Fonts
   phrases.js      일본어·중국어 카피의 구(句) 경계 표시. 문자열 속 "|" 를
                   phrases() 가 <wbr> 로 바꾸고(home.css :lang(ja)·:lang(zh-TW)·
                   :lang(zh-CN) 의 keep-all 과 짝),
@@ -85,7 +89,10 @@ lib/
 scripts/          extract.mjs(이관), verify.mjs(충실도 검증 — 리디자인된
                   페이지는 REDESIGNED 목록으로 레거시 대조를 스킵하되 출력
                   존재 여부는 계속 검사), make-qr.mjs(QR SVG 생성)
-public/           assets(css/images)·favicon·robots·sitemap·CNAME·검색엔진 인증 파일
+public/           assets(css/images/fonts)·favicon·robots·sitemap·CNAME·검색엔진 인증 파일
+                  assets/fonts/ = 셀프 호스팅 웹폰트(Source Serif Pro·Noto Serif SC).
+                  Google Fonts 파일 무수정 복사본 + url() 만 바꾼 CSS + OFL.txt.
+                  본토에서 Google 렌더 차단으로 빈 화면이 되는 것을 막음(lib/fonts.js)
 ```
 
 ## 자주 하는 작업

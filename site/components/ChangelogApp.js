@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { preconnect } from "react-dom";
 import Kicker from "@/components/pc/Kicker";
 import TopNav from "@/components/pc/TopNav";
 import {
@@ -129,6 +130,16 @@ export default function ChangelogApp() {
   // except the running head, which renders statically (pointing at the
   // root) and re-points at the selected language's home once ?lang= is in.
   if (!lang) return <TopNav />;
+
+  // The Korean, Japanese and Traditional Chinese serifs still come from
+  // Google Fonts (lib/fonts.js). This page's <head> is shared by every
+  // language and no longer talks to Google, so open the connection to the
+  // font-file host here, while the stylesheet below is still downloading —
+  // only for those three, so no other language opens a connection it won't
+  // use. React dedupes the hint across re-renders.
+  if (lang === "ko" || lang === "ja" || lang === "zh-hant") {
+    preconnect("https://fonts.gstatic.com", { crossOrigin: "anonymous" });
+  }
 
   const t = (map) => map[lang] || map[DEFAULT_LANG];
   // releasedAt is a bare calendar date ("2024-12-21", parsed as UTC midnight);
