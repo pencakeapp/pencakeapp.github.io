@@ -2,12 +2,12 @@
   "meta": {
     "htmlLang": "de",
     "htmlClass": "notion-html",
-    "title": "PenCake: Minimal Schreib‑App",
-    "description": "Eine minimalistische, ablenkungsfreie Schreib-App für Journaling, Notizen, Romane und Fanfiction. Elegant, einfach – und von über 2,8 Millionen Schreibenden geliebt. Synchronisiert sich über alle Plattformen hinweg.",
+    "title": "PenCake: Minimalistische Schreib-App",
+    "description": "Eine minimalistische, ablenkungsfreie Schreib-App für Journaling, Notizen, Romane und Fanfiction. Elegant und einfach – mit über 2,8 Millionen Downloads weltweit. Synchronisiert sich über alle Plattformen hinweg.",
     "viewport": "width=device-width,height=device-height,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover",
     "og": {
-      "title": "PenCake: Minimal Schreib‑App",
-      "description": "Eine minimalistische, ablenkungsfreie Schreib-App für Journaling, Notizen, Romane und Fanfiction. Elegant, einfach – und von über 2,8 Millionen Schreibenden geliebt. Synchronisiert sich über alle Plattformen hinweg.",
+      "title": "PenCake: Minimalistische Schreib-App",
+      "description": "Eine minimalistische, ablenkungsfreie Schreib-App für Journaling, Notizen, Romane und Fanfiction. Elegant und einfach – mit über 2,8 Millionen Downloads weltweit. Synchronisiert sich über alle Plattformen hinweg.",
       "image": "https://pencake.app/assets/images/pencake_marketing_de.jpg",
       "url": "https://pencake.app/de/",
       "type": "website",
@@ -16,8 +16,8 @@
     },
     "twitter": {
       "card": "summary_large_image",
-      "title": "PenCake: Minimal Schreib‑App",
-      "description": "Minimalistisches, ablenkungsfreies Schreiben für Journaling, Notizen, Romane und Fanfiction. Von über 2,8 Mio. Schreibenden geliebt. Synchronisiert sich überall.",
+      "title": "PenCake: Minimalistische Schreib-App",
+      "description": "Minimalistisches, ablenkungsfreies Schreiben für Journaling, Notizen, Romane und Fanfiction. Über 2,8 Mio. Downloads weltweit. Synchronisiert sich überall.",
       "image": "https://pencake.app/assets/images/pencake_marketing_de.jpg",
       "url": "https://pencake.app/de/"
     },

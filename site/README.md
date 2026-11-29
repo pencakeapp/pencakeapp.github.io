@@ -53,12 +53,13 @@ app/
   (fr)/fr/        리디자인된 프랑스어 페이지 6종 — 같은 라틴 문자 구성, <html lang="fr">.
                   ; ! ? % 앞과 « » 안쪽은 좁은 줄바꿈 없는 공백(U+202F — Source Serif Pro 에
                   글리프가 없어 이 공백만 다음 폰트로 그려짐), : 앞은 U+00A0
+  (de)/de/        리디자인된 독일어 페이지 6종 — 같은 라틴 문자 구성, <html lang="de">.
   (i18n)/[lang]/  나머지 언어의 레거시 렌더 페이지 6종.
-                  전부 NOTION_LANGS(ko·ja·zh-tw·zh-cn·es·pt·fr 제외 2개)를 사용 — 언어가 리디자인되면
+                  전부 NOTION_LANGS(ko·ja·zh-tw·zh-cn·es·pt·fr·de 제외 1개: id)를 사용 — 언어가 리디자인되면
                   이 목록에서 빠지면서 레거시 라우트 생성이 멈춥니다
 components/       페이지 렌더러(SitePage)와 클라이언트 동작들.
                   리디자인 본문은 언어별로 <이름>En.js / <이름>Ko.js /
-                  <이름>Ja.js / <이름>ZhTw.js / <이름>ZhCn.js / <이름>Es.js / <이름>Pt.js / <이름>Fr.js 로 나뉩니다
+                  <이름>Ja.js / <이름>ZhTw.js / <이름>ZhCn.js / <이름>Es.js / <이름>Pt.js / <이름>Fr.js / <이름>De.js 로 나뉩니다
                   (레이아웃은 공유, 카피·자산만 언어별)
   home/HomeEn.js  리디자인 홈 본문(히어로·스크린샷·특징·리뷰·CTA·문서 목차).
                   스크린샷: public/assets/images/appstore/ (앱스토어 원본 828px).

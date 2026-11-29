@@ -8,9 +8,9 @@ export const ALL_LANGS = [DEFAULT_LANG, ...OTHER_LANGS];
 
 // Languages still rendered from the legacy Notion export by the (i18n)
 // group. A language leaves this list when its pages are redesigned
-// (en lives at the root; ko, ja, zh-tw, zh-cn, es, pt and fr have their own
-// redesigned route groups).
-const REDESIGNED_LANGS = new Set(["ko", "ja", "zh-tw", "zh-cn", "es", "pt", "fr"]);
+// (en lives at the root; ko, ja, zh-tw, zh-cn, es, pt, fr and de have their
+// own redesigned route groups).
+const REDESIGNED_LANGS = new Set(["ko", "ja", "zh-tw", "zh-cn", "es", "pt", "fr", "de"]);
 export const NOTION_LANGS = OTHER_LANGS.filter((lang) => !REDESIGNED_LANGS.has(lang));
 
 // <html lang> attribute value per language, as on the legacy pages.

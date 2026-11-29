@@ -3,11 +3,11 @@
     "htmlLang": "de",
     "htmlClass": "notion-html",
     "title": "Häufig gestellte Fragen (FAQ)",
-    "description": "Finde Antworten auf häufig gestellte Fragen zu PenCake. Löse schnell deine Fragen zu Nutzung, Synchronisierung, Premium und mehr.",
+    "description": "Finde Antworten auf häufig gestellte Fragen zu PenCake. Hier findest du schnell Antworten zu Nutzung, Synchronisierung, Premium und mehr.",
     "viewport": "width=device-width,height=device-height,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover",
     "og": {
       "title": "Häufig gestellte Fragen (FAQ) zu PenCake",
-      "description": "Finde Antworten auf häufig gestellte Fragen zu PenCake. Löse schnell deine Fragen zu Nutzung, Synchronisierung, Premium und mehr.",
+      "description": "Finde Antworten auf häufig gestellte Fragen zu PenCake. Hier findest du schnell Antworten zu Nutzung, Synchronisierung, Premium und mehr.",
       "image": "https://pencake.app/assets/images/pencake_marketing_de.jpg",
       "url": "https://pencake.app/de/faq/",
       "type": "website",
@@ -17,7 +17,7 @@
     "twitter": {
       "card": "summary_large_image",
       "title": "Häufig gestellte Fragen (FAQ) zu PenCake",
-      "description": "Finde Antworten auf häufig gestellte Fragen zu PenCake. Löse schnell deine Fragen zu Nutzung, Synchronisierung, Premium und mehr.",
+      "description": "Finde Antworten auf häufig gestellte Fragen zu PenCake. Hier findest du schnell Antworten zu Nutzung, Synchronisierung, Premium und mehr.",
       "image": "https://pencake.app/assets/images/pencake_marketing_de.jpg",
       "url": "https://pencake.app/de/faq/"
     },
