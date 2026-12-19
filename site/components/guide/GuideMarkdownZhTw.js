@@ -9,10 +9,54 @@ import TopNav from "@/components/pc/TopNav";
 // guide: two Chinese lines per style, the second ("在飄雪的夜裡") showing a
 // marker mid-phrase, in place of the legacy page's English sample lines.
 // Sections keep their legacy Notion block ids so #deep-links keep working.
+// Part IV (ruby) is new copy with no legacy page behind it, so its anchor
+// is the readable #ruby — the same id in every language. The app calls
+// ruby 注音, so the page does too; the examples are a Zhuyin reading, a
+// gloss and a translation. 《 》 is also the Chinese book-title mark, hence
+// the extra sentence saying that 《 》 without a bar is left alone. Its
+// paragraphs stay on one JSX line each: a line break would add a space
+// mid-sentence.
 
 // Markdown marker, picked out in teal on the source side.
 function S({ children }) {
   return <b className="pc-md-sym">{children}</b>;
+}
+
+// Ruby as the app draws it: the reading set small above the base text.
+// <rp> keeps "漢字(ㄏㄢˋㄗˋ)" readable where ruby isn't supported.
+function R({ base, ruby }) {
+  return (
+    <ruby>
+      {base}
+      <rp>(</rp>
+      <rt>{ruby}</rt>
+      <rp>)</rp>
+    </ruby>
+  );
+}
+
+// Ruby markup on the source side: ｜base《reading》 with the marks in teal.
+function RS({ base, ruby, bar = "｜" }) {
+  return (
+    <>
+      <S>{bar}</S>
+      {base}
+      <S>《</S>
+      {ruby}
+      <S>》</S>
+    </>
+  );
+}
+
+// The app's ruby button, drawn the way the app draws it: a small "abc"
+// over an "A" set a little wide. Decorative: the words beside it name it.
+function RubyButton() {
+  return (
+    <span className="pc-md-rbtn" aria-hidden="true">
+      <span className="pc-md-rbtn-rt">abc</span>
+      <span className="pc-md-rbtn-rb pc-md-rbtn-wide">A</span>
+    </span>
+  );
 }
 
 function Demo({ src, out, labels = false }) {
@@ -55,6 +99,12 @@ const PARTS = [
     numeral: "III",
     title: "分隔線",
     sample: "-----",
+  },
+  {
+    id: "ruby",
+    numeral: "IV",
+    title: "注音",
+    sample: "｜漢字《ㄏㄢˋㄗˋ》",
   },
 ];
 
@@ -347,6 +397,114 @@ export default function GuideMarkdownZhTw() {
               src={<S>-----</S>}
               out={<hr className="pc-md-hr" />}
             />
+          </div>
+        </section>
+
+        {/* ——— IV. 注音 ——— */}
+        <section className="pc-part" aria-label="注音">
+          <PartHead part={PARTS[3]} />
+          <div className="pc-md-list">
+            <h3 className="pc-md-sub">加上注音</h3>
+            <p className="pc-md-p">
+              可以在文字上方用小字標上讀音或簡短的註解。這種小字在 PenCake 裡叫作注音。先輸入垂直線<b className="pc-md-sym">｜</b>，接著寫要加注音的文字，再緊接著在<b className="pc-md-sym">《 》</b>裡寫上要顯示在上方的小字。
+            </p>
+            <Demo
+              labels
+              src={
+                <>
+                  我在學<RS base="漢字" ruby="ㄏㄢˋㄗˋ" />。{"\n"}
+                  她拔出了<RS base="聖劍" ruby="Excalibur" />。{"\n"}
+                  <RS base="New York" ruby="紐約" />的冬天
+                </>
+              }
+              out={
+                <>
+                  <p>
+                    我在學<R base="漢字" ruby="ㄏㄢˋㄗˋ" />。
+                  </p>
+                  <p>
+                    她拔出了<R base="聖劍" ruby="Excalibur" />。
+                  </p>
+                  <p>
+                    <R base="New York" ruby="紐約" />的冬天
+                  </p>
+                </>
+              }
+            />
+            <p className="pc-md-p pc-md-p-after">
+              垂直線用全形的<b className="pc-md-sym">｜</b>或半形的 <b className="pc-md-sym">|</b> 都可以。
+            </p>
+
+            <h3 className="pc-md-sub">從工具列輸入</h3>
+            <p className="pc-md-p">
+              在工具列中 <span className="pc-md-nobr">B、I、U</span> 所在的那一列，按最右邊的<b className="pc-md-sym">⋯</b>按鈕，就會出現注音<span className="pc-md-nobr">按鈕<RubyButton />。</span>選取文字後按下注音按鈕，選取的文字就會變成<span className="pc-md-sample">｜漢字《》</span>，游標也會移到<b className="pc-md-sym">《 》</b>裡，接著只要輸入上方的小字即可。
+            </p>
+            <p className="pc-md-p">
+              如果沒有選取文字就按下注音按鈕，會插入<span className="pc-md-sample">｜《》</span>，游標則停在<b className="pc-md-sym">｜</b>後面。
+            </p>
+
+            <h3 className="pc-md-sub">搭配文字格式</h3>
+            <p className="pc-md-p">
+              要為注音套用格式，請用格式符號把整段注音語法包起來。寫在注音語法裡面的格式符號不會生效，會直接顯示為一般文字。
+            </p>
+            <Demo
+              src={
+                <>
+                  我在學<S>**</S>
+                  <RS base="漢字" ruby="ㄏㄢˋㄗˋ" />
+                  <S>**</S>。{"\n"}
+                  她拔出了<S>==</S>
+                  <RS base="聖劍" ruby="Excalibur" />
+                  <S>==</S>。
+                </>
+              }
+              out={
+                <>
+                  <p>
+                    我在學
+                    <strong>
+                      <R base="漢字" ruby="ㄏㄢˋㄗˋ" />
+                    </strong>
+                    。
+                  </p>
+                  <p>
+                    她拔出了
+                    <mark>
+                      <R base="聖劍" ruby="Excalibur" />
+                    </mark>
+                    。
+                  </p>
+                </>
+              }
+            />
+
+            <h3 className="pc-md-sub">❌ 錯誤的用法</h3>
+            <p className="pc-md-p">
+              如果省略垂直線，或在<b className="pc-md-sym">｜</b>後面、<b className="pc-md-sym">《</b>前面留了空格，就不會顯示為注音。注音語法必須寫在同一行內，加注音的文字最多 20 個字元，注音最多 50 個字元。前面沒有垂直線的<b className="pc-md-sym">《 》</b>會照常顯示為書名號。
+            </p>
+            <Demo
+              src={
+                <>
+                  漢字<S>《</S>ㄏㄢˋㄗˋ<S>》</S> ❌{"\n"}
+                  <S>｜</S> 漢字<S>《</S>ㄏㄢˋㄗˋ<S>》</S> ❌{"\n"}
+                  <S>｜</S>漢字 <S>《</S>ㄏㄢˋㄗˋ<S>》</S> ❌
+                </>
+              }
+            />
+
+            <div className="pc-note pc-md-note">
+              <span className="pc-note-emoji" aria-hidden="true">
+                💡
+              </span>
+              <div>
+                <p>
+                  如果不想顯示注音，請前往<code>主選單</code> &gt; <code>設定</code> &gt; <code>偏好設定</code>，關閉<code>注音顯示</code>。關閉後，符號會照你輸入的樣子顯示。
+                </p>
+                <p>
+                  含有注音的文章，即使行距設為「緊湊」，在閱讀模式下也會以「寬鬆」行距顯示。
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 

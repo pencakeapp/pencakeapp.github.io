@@ -13,10 +13,50 @@ import TopNav from "@/components/pc/TopNav";
 // toolbar (Negrita, Cursiva, Subrayado, Tachado, Resaltado, Encabezados,
 // Línea horizontal).
 // Sections keep their legacy Notion block ids so #deep-links keep working.
+// Part IV (ruby) is new copy with no legacy page behind it, so its anchor
+// is the readable #ruby — the same id in every language. Its UI names
+// follow the app's own strings.
 
 // Markdown marker, picked out in teal on the source side.
 function S({ children }) {
   return <b className="pc-md-sym">{children}</b>;
+}
+
+// Ruby as the app draws it: the reading set small above the base text.
+// <rp> keeps "漢字(kanji)" readable where ruby isn't supported.
+function R({ base, ruby }) {
+  return (
+    <ruby>
+      {base}
+      <rp>(</rp>
+      <rt>{ruby}</rt>
+      <rp>)</rp>
+    </ruby>
+  );
+}
+
+// Ruby markup on the source side: ｜base《reading》 with the marks in teal.
+function RS({ base, ruby, bar = "｜" }) {
+  return (
+    <>
+      <S>{bar}</S>
+      {base}
+      <S>《</S>
+      {ruby}
+      <S>》</S>
+    </>
+  );
+}
+
+// The app's ruby button, drawn the way the app draws it: a small "abc"
+// over an "A" set a little wide. Decorative: the words beside it name it.
+function RubyButton() {
+  return (
+    <span className="pc-md-rbtn" aria-hidden="true">
+      <span className="pc-md-rbtn-rt">abc</span>
+      <span className="pc-md-rbtn-rb pc-md-rbtn-wide">A</span>
+    </span>
+  );
 }
 
 function Demo({ src, out, labels = false }) {
@@ -59,6 +99,12 @@ const PARTS = [
     numeral: "III",
     title: "Línea horizontal",
     sample: "-----",
+  },
+  {
+    id: "ruby",
+    numeral: "IV",
+    title: "Ruby",
+    sample: "｜漢字《kanji》",
   },
 ];
 
@@ -359,6 +405,147 @@ export default function GuideMarkdownEs() {
               src={<S>-----</S>}
               out={<hr className="pc-md-hr" />}
             />
+          </div>
+        </section>
+
+        {/* ——— IV. Ruby ——— */}
+        <section className="pc-part" aria-label="Ruby">
+          <PartHead part={PARTS[3]} />
+          <div className="pc-md-list">
+            <h3 className="pc-md-sub">Agregar ruby</h3>
+            <p className="pc-md-p">
+              Puedes poner, en letra pequeña encima de una palabra, su lectura o
+              una breve aclaración. Ese texto pequeño se llama ruby. Escribe una
+              barra vertical <b className="pc-md-sym">｜</b> seguida del texto
+              que llevará el ruby y, justo después, escribe entre{" "}
+              <b className="pc-md-sym">《 》</b> el texto que aparecerá encima.
+            </p>
+            <Demo
+              labels
+              src={
+                <>
+                  Estoy aprendiendo <RS base="漢字" ruby="kanji" />.{"\n"}Tres
+                  días en <RS base="東京" ruby="Tokio" />
+                  {"\n"}Desenvainó{" "}
+                  <RS base="la espada sagrada" ruby="Excalibur" />.
+                </>
+              }
+              out={
+                <>
+                  <p>
+                    Estoy aprendiendo <R base="漢字" ruby="kanji" />.
+                  </p>
+                  <p>
+                    Tres días en <R base="東京" ruby="Tokio" />
+                  </p>
+                  <p>
+                    Desenvainó <R base="la espada sagrada" ruby="Excalibur" />.
+                  </p>
+                </>
+              }
+            />
+            <p className="pc-md-caption">
+              El ruby se usa mucho en los textos japoneses; por eso, aquí 漢字
+              lleva su lectura japonesa. En chino se lee hànzì y en coreano,
+              hanja.
+            </p>
+            <p className="pc-md-p pc-md-p-after">
+              La barra vertical puede ser de ancho completo{" "}
+              <b className="pc-md-sym">｜</b> o de medio ancho{" "}
+              <b className="pc-md-sym">|</b>.
+            </p>
+
+            <h3 className="pc-md-sub">Desde la barra de herramientas</h3>
+            <p className="pc-md-p">
+              En la fila de la barra de herramientas donde están B, I y U, toca
+              el botón <b className="pc-md-sym">⋯</b> del extremo derecho para
+              que aparezca el botón de{" "}
+              <span className="pc-md-nobr">
+                ruby
+                <RubyButton />.
+              </span>{" "}
+              Selecciona un texto y toca el botón de ruby: la selección se
+              convierte en <span className="pc-md-sample">｜漢字《》</span> y el
+              cursor pasa al interior de <b className="pc-md-sym">《 》</b>.
+              Luego escribe el texto que irá encima.
+            </p>
+            <p className="pc-md-p">
+              Si tocas el botón de ruby sin seleccionar texto, se inserta{" "}
+              <span className="pc-md-sample">｜《》</span> y el cursor queda
+              justo después de&nbsp;<b className="pc-md-sym">｜</b>.
+            </p>
+
+            <h3 className="pc-md-sub">Combinar con formato</h3>
+            <p className="pc-md-p">
+              Para dar formato al ruby, encierra toda la notación ruby entre
+              símbolos de formato. Los símbolos de formato escritos dentro de la
+              notación no se aplican: aparecen como caracteres normales.
+            </p>
+            <Demo
+              src={
+                <>
+                  Estoy aprendiendo <S>**</S>
+                  <RS base="漢字" ruby="kanji" />
+                  <S>**</S>.{"\n"}Tres días en <S>==</S>
+                  <RS base="東京" ruby="Tokio" />
+                  <S>==</S>
+                </>
+              }
+              out={
+                <>
+                  <p>
+                    Estoy aprendiendo{" "}
+                    <strong>
+                      <R base="漢字" ruby="kanji" />
+                    </strong>
+                    .
+                  </p>
+                  <p>
+                    Tres días en{" "}
+                    <mark>
+                      <R base="東京" ruby="Tokio" />
+                    </mark>
+                  </p>
+                </>
+              }
+            />
+
+            <h3 className="pc-md-sub">❌ No hagas esto</h3>
+            <p className="pc-md-p">
+              El ruby no aparecerá si omites la barra vertical o si hay un
+              espacio justo después de <b className="pc-md-sym">｜</b> o justo
+              antes de <b className="pc-md-sym">《</b>. La notación ruby debe ir
+              en una sola línea: el texto que lleva el ruby puede tener hasta 20
+              caracteres y el ruby, hasta 50.
+            </p>
+            <Demo
+              src={
+                <>
+                  漢字<S>《</S>kanji<S>》</S> ❌{"\n"}
+                  <S>｜</S> 漢字<S>《</S>kanji<S>》</S> ❌{"\n"}
+                  <S>｜</S>漢字 <S>《</S>kanji<S>》</S> ❌
+                </>
+              }
+            />
+
+            <div className="pc-note pc-md-note">
+              <span className="pc-note-emoji" aria-hidden="true">
+                💡
+              </span>
+              <div>
+                <p>
+                  Si prefieres no mostrar el ruby, desactiva{" "}
+                  <code>Texto ruby</code> en <code>Menú principal</code> &gt;{" "}
+                  <code>Configuración</code> &gt; <code>Preferencias</code>. Los
+                  símbolos se verán entonces tal como los escribiste.
+                </p>
+                <p>
+                  Los artículos con ruby usan el espaciado entre líneas
+                  “Espacioso” en el modo de lectura, aunque hayas elegido
+                  “Compacto”.
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 

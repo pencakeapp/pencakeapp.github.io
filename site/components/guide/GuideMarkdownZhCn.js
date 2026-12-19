@@ -11,10 +11,54 @@ import TopNav from "@/components/pc/TopNav";
 // the legacy page's English sample lines. Style names follow the app (the
 // desktop toolbar calls highlight 突出显示).
 // Sections keep their legacy Notion block ids so #deep-links keep working.
+// Part IV (ruby) is new copy with no legacy page behind it, so its anchor
+// is the readable #ruby — the same id in every language. The app calls
+// ruby 注音, so the page does too; the examples are a pinyin reading, a
+// gloss and a translation. 《 》 is also the Chinese book-title mark, hence
+// the extra sentence saying that 《 》 without a bar is left alone. Its
+// paragraphs stay on one JSX line each: a line break would add a space
+// mid-sentence.
 
 // Markdown marker, picked out in teal on the source side.
 function S({ children }) {
   return <b className="pc-md-sym">{children}</b>;
+}
+
+// Ruby as the app draws it: the reading set small above the base text.
+// <rp> keeps "汉字(hànzì)" readable where ruby isn't supported.
+function R({ base, ruby }) {
+  return (
+    <ruby>
+      {base}
+      <rp>(</rp>
+      <rt>{ruby}</rt>
+      <rp>)</rp>
+    </ruby>
+  );
+}
+
+// Ruby markup on the source side: ｜base《reading》 with the marks in teal.
+function RS({ base, ruby, bar = "｜" }) {
+  return (
+    <>
+      <S>{bar}</S>
+      {base}
+      <S>《</S>
+      {ruby}
+      <S>》</S>
+    </>
+  );
+}
+
+// The app's ruby button, drawn the way the app draws it: a small "abc"
+// over an "A" set a little wide. Decorative: the words beside it name it.
+function RubyButton() {
+  return (
+    <span className="pc-md-rbtn" aria-hidden="true">
+      <span className="pc-md-rbtn-rt">abc</span>
+      <span className="pc-md-rbtn-rb pc-md-rbtn-wide">A</span>
+    </span>
+  );
 }
 
 function Demo({ src, out, labels = false }) {
@@ -57,6 +101,12 @@ const PARTS = [
     numeral: "III",
     title: "分割线",
     sample: "-----",
+  },
+  {
+    id: "ruby",
+    numeral: "IV",
+    title: "注音",
+    sample: "｜汉字《hànzì》",
   },
 ];
 
@@ -349,6 +399,114 @@ export default function GuideMarkdownZhCn() {
               src={<S>-----</S>}
               out={<hr className="pc-md-hr" />}
             />
+          </div>
+        </section>
+
+        {/* ——— IV. 注音 ——— */}
+        <section className="pc-part" aria-label="注音">
+          <PartHead part={PARTS[3]} />
+          <div className="pc-md-list">
+            <h3 className="pc-md-sub">添加注音</h3>
+            <p className="pc-md-p">
+              可以在文字上方用小字标注读音或简短的释义。这种小字在 PenCake 中叫作注音。先输入竖线<b className="pc-md-sym">｜</b>，接着写要加注音的文字，再紧接着在<b className="pc-md-sym">《 》</b>里写上要显示在上方的小字。
+            </p>
+            <Demo
+              labels
+              src={
+                <>
+                  我在学<RS base="汉字" ruby="hànzì" />。{"\n"}
+                  她拔出了<RS base="圣剑" ruby="Excalibur" />。{"\n"}
+                  <RS base="New York" ruby="纽约" />的冬天
+                </>
+              }
+              out={
+                <>
+                  <p>
+                    我在学<R base="汉字" ruby="hànzì" />。
+                  </p>
+                  <p>
+                    她拔出了<R base="圣剑" ruby="Excalibur" />。
+                  </p>
+                  <p>
+                    <R base="New York" ruby="纽约" />的冬天
+                  </p>
+                </>
+              }
+            />
+            <p className="pc-md-p pc-md-p-after">
+              竖线用全角的<b className="pc-md-sym">｜</b>或半角的 <b className="pc-md-sym">|</b> 都可以。
+            </p>
+
+            <h3 className="pc-md-sub">通过工具栏输入</h3>
+            <p className="pc-md-p">
+              在工具栏中 <span className="pc-md-nobr">B、I、U</span> 所在的那一行，点击最右边的<b className="pc-md-sym">⋯</b>按钮，就会出现注音<span className="pc-md-nobr">按钮<RubyButton />。</span>选中文字后点击注音按钮，选中的文字就会变成<span className="pc-md-sample">｜汉字《》</span>，光标也会移到<b className="pc-md-sym">《 》</b>里，接着只需输入上方的小字即可。
+            </p>
+            <p className="pc-md-p">
+              如果没有选中文字就点击注音按钮，会插入<span className="pc-md-sample">｜《》</span>，光标则停在<b className="pc-md-sym">｜</b>后面。
+            </p>
+
+            <h3 className="pc-md-sub">搭配文本格式</h3>
+            <p className="pc-md-p">
+              要为注音设置格式，请用格式符号把整段注音语法括起来。写在注音语法里面的格式符号不会生效，会直接显示为普通文字。
+            </p>
+            <Demo
+              src={
+                <>
+                  我在学<S>**</S>
+                  <RS base="汉字" ruby="hànzì" />
+                  <S>**</S>。{"\n"}
+                  她拔出了<S>==</S>
+                  <RS base="圣剑" ruby="Excalibur" />
+                  <S>==</S>。
+                </>
+              }
+              out={
+                <>
+                  <p>
+                    我在学
+                    <strong>
+                      <R base="汉字" ruby="hànzì" />
+                    </strong>
+                    。
+                  </p>
+                  <p>
+                    她拔出了
+                    <mark>
+                      <R base="圣剑" ruby="Excalibur" />
+                    </mark>
+                    。
+                  </p>
+                </>
+              }
+            />
+
+            <h3 className="pc-md-sub">❌ 错误的用法</h3>
+            <p className="pc-md-p">
+              如果省略竖线，或在<b className="pc-md-sym">｜</b>后面、<b className="pc-md-sym">《</b>前面留了空格，就不会显示为注音。注音语法必须写在同一行内，加注音的文字最多 20 个字符，注音最多 50 个字符。前面没有竖线的<b className="pc-md-sym">《 》</b>会照常显示为书名号。
+            </p>
+            <Demo
+              src={
+                <>
+                  汉字<S>《</S>hànzì<S>》</S> ❌{"\n"}
+                  <S>｜</S> 汉字<S>《</S>hànzì<S>》</S> ❌{"\n"}
+                  <S>｜</S>汉字 <S>《</S>hànzì<S>》</S> ❌
+                </>
+              }
+            />
+
+            <div className="pc-note pc-md-note">
+              <span className="pc-note-emoji" aria-hidden="true">
+                💡
+              </span>
+              <div>
+                <p>
+                  如果不想显示注音，请前往<code>主菜单</code> &gt; <code>设置</code> &gt; <code>偏好设置</code>，关闭<code>注音显示</code>。关闭后，符号会按你输入的样子显示。
+                </p>
+                <p>
+                  含有注音的文章，即使行距设为<span className="pc-zh-punct-sans">“</span>紧凑<span className="pc-zh-punct-sans">”</span>，在阅读模式下也会以<span className="pc-zh-punct-sans">“</span>宽松<span className="pc-zh-punct-sans">”</span>行距显示。
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 

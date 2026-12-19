@@ -16,10 +16,50 @@ import TopNav from "@/components/pc/TopNav";
 // colophon was in English, so it stays English here.
 // Sections keep their legacy Notion block ids so #deep-links keep working
 // (the legacy German page reused the English page's block ids).
+// Part IV (ruby) is new copy with no legacy page behind it, so its anchor
+// is the readable #ruby — the same id in every language. Its UI names
+// follow the app's own strings.
 
 // Markdown marker, picked out in teal on the source side.
 function S({ children }) {
   return <b className="pc-md-sym">{children}</b>;
+}
+
+// Ruby as the app draws it: the reading set small above the base text.
+// <rp> keeps "漢字(Kanji)" readable where ruby isn't supported.
+function R({ base, ruby }) {
+  return (
+    <ruby>
+      {base}
+      <rp>(</rp>
+      <rt>{ruby}</rt>
+      <rp>)</rp>
+    </ruby>
+  );
+}
+
+// Ruby markup on the source side: ｜base《reading》 with the marks in teal.
+function RS({ base, ruby, bar = "｜" }) {
+  return (
+    <>
+      <S>{bar}</S>
+      {base}
+      <S>《</S>
+      {ruby}
+      <S>》</S>
+    </>
+  );
+}
+
+// The app's ruby button, drawn the way the app draws it: a small "abc"
+// over an "A" set a little wide. Decorative: the words beside it name it.
+function RubyButton() {
+  return (
+    <span className="pc-md-rbtn" aria-hidden="true">
+      <span className="pc-md-rbtn-rt">abc</span>
+      <span className="pc-md-rbtn-rb pc-md-rbtn-wide">A</span>
+    </span>
+  );
 }
 
 function Demo({ src, out, labels = false }) {
@@ -62,6 +102,12 @@ const PARTS = [
     numeral: "III",
     title: "Horizontale Linie",
     sample: "-----",
+  },
+  {
+    id: "ruby",
+    numeral: "IV",
+    title: "Ruby",
+    sample: "｜漢字《Kanji》",
   },
 ];
 
@@ -361,6 +407,151 @@ export default function GuideMarkdownDe() {
               src={<S>-----</S>}
               out={<hr className="pc-md-hr" />}
             />
+          </div>
+        </section>
+
+        {/* ——— IV. Ruby ——— */}
+        <section className="pc-part" aria-label="Ruby">
+          <PartHead part={PARTS[3]} />
+          <div className="pc-md-list">
+            <h3 className="pc-md-sub">Ruby hinzufügen</h3>
+            <p className="pc-md-p">
+              Über ein Wort kannst du in kleiner Schrift die Aussprache oder
+              eine kurze Erklärung setzen. Dieser kleine Text heißt Ruby.
+              Schreib einen senkrechten Strich <b className="pc-md-sym">｜</b>,
+              direkt dahinter den Text, der das Ruby bekommen soll, und gleich
+              danach zwischen <b className="pc-md-sym">《 》</b> das Ruby
+              selbst.
+            </p>
+            <Demo
+              labels
+              src={
+                <>
+                  Ich lerne <RS base="漢字" ruby="Kanji" />.{"\n"}Drei Tage in{" "}
+                  <RS base="東京" ruby="Tokio" />
+                  {"\n"}Sie zog{" "}
+                  <RS base="das heilige Schwert" ruby="Excalibur" />.
+                </>
+              }
+              out={
+                <>
+                  <p>
+                    Ich lerne <R base="漢字" ruby="Kanji" />.
+                  </p>
+                  <p>
+                    Drei Tage in <R base="東京" ruby="Tokio" />
+                  </p>
+                  <p>
+                    Sie zog <R base="das heilige Schwert" ruby="Excalibur" />.
+                  </p>
+                </>
+              }
+            />
+            <p className="pc-md-caption">
+              Ruby ist in japanischen Texten weit verbreitet, deshalb steht über
+              漢字 hier die japanische Lesung. Auf Chinesisch liest man es
+              Hànzì, auf Koreanisch Hanja.
+            </p>
+            <p className="pc-md-p pc-md-p-after">
+              Der senkrechte Strich funktioniert in voller Breite{" "}
+              <b className="pc-md-sym">｜</b> und in halber Breite{" "}
+              <b className="pc-md-sym">|</b>.
+            </p>
+
+            <h3 className="pc-md-sub">Über die Formatierungsleiste</h3>
+            <p className="pc-md-p">
+              Tippe in der Reihe der Formatierungsleiste mit B, I und U ganz
+              rechts auf <b className="pc-md-sym">⋯</b>, um die{" "}
+              <span className="pc-md-nobr">
+                Ruby-Taste
+                <RubyButton />
+              </span>{" "}
+              einzublenden. Markiere Text und tippe auf die Ruby-Taste: Aus der
+              Auswahl wird <span className="pc-md-sample">｜漢字《》</span> und
+              der Cursor springt zwischen <b className="pc-md-sym">《 》</b>.
+              Jetzt musst du nur noch den Text eingeben, der darüber stehen
+              soll.
+            </p>
+            <p className="pc-md-p">
+              Tippst du auf die Ruby-Taste, ohne Text zu markieren, wird{" "}
+              <span className="pc-md-sample">｜《》</span> eingefügt und der
+              Cursor steht direkt hinter&nbsp;<b className="pc-md-sym">｜</b>.
+            </p>
+
+            <h3 className="pc-md-sub">Mit Formatierung kombinieren</h3>
+            <p className="pc-md-p">
+              Um Ruby zu formatieren, setz die gesamte Ruby-Notation zwischen
+              Formatierungssymbole. Formatierungssymbole innerhalb der
+              Ruby-Notation wirken nicht, sondern erscheinen als normale
+              Zeichen.
+            </p>
+            <Demo
+              src={
+                <>
+                  Ich lerne <S>**</S>
+                  <RS base="漢字" ruby="Kanji" />
+                  <S>**</S>.{"\n"}Drei Tage in <S>==</S>
+                  <RS base="東京" ruby="Tokio" />
+                  <S>==</S>
+                </>
+              }
+              out={
+                <>
+                  <p>
+                    Ich lerne{" "}
+                    <strong>
+                      <R base="漢字" ruby="Kanji" />
+                    </strong>
+                    .
+                  </p>
+                  <p>
+                    Drei Tage in{" "}
+                    <mark>
+                      <R base="東京" ruby="Tokio" />
+                    </mark>
+                  </p>
+                </>
+              }
+            />
+
+            <h3 className="pc-md-sub">❌ So bitte nicht</h3>
+            <p className="pc-md-p">
+              Ruby wird nicht angezeigt, wenn der senkrechte Strich fehlt oder
+              wenn direkt nach <b className="pc-md-sym">｜</b> oder direkt vor{" "}
+              <b className="pc-md-sym">《</b> ein Leerzeichen steht. Die
+              Ruby-Notation muss in einer einzigen Zeile stehen: Der Text unter
+              dem Ruby darf bis zu 20 Zeichen lang sein, das Ruby selbst bis zu
+              50.
+            </p>
+            <Demo
+              src={
+                <>
+                  漢字<S>《</S>Kanji<S>》</S> ❌{"\n"}
+                  <S>｜</S> 漢字<S>《</S>Kanji<S>》</S> ❌{"\n"}
+                  <S>｜</S>漢字 <S>《</S>Kanji<S>》</S> ❌
+                </>
+              }
+            />
+
+            <div className="pc-note pc-md-note">
+              <span className="pc-note-emoji" aria-hidden="true">
+                💡
+              </span>
+              <div>
+                <p>
+                  Wenn du Ruby nicht anzeigen möchtest, schalte{" "}
+                  <code>Ruby-Text</code> unter <code>Hauptmenü</code> &gt;{" "}
+                  <code>Einstellungen</code> &gt; <code>Voreinstellungen</code>{" "}
+                  aus. Die Symbole erscheinen dann so, wie du sie eingegeben
+                  hast.
+                </p>
+                <p>
+                  Einträge mit Ruby werden im Lesemodus mit dem Zeilenabstand
+                  „Großzügig“ angezeigt, auch wenn du „Kompakt“ eingestellt
+                  hast.
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 

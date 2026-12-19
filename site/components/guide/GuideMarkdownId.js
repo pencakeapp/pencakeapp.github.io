@@ -18,10 +18,50 @@ import TopNav from "@/components/pc/TopNav";
 // Indonesian, so it stays Indonesian here.
 // Sections keep their legacy Notion block ids so #deep-links keep working
 // (the legacy Indonesian page reused the English page's block ids).
+// Part IV (ruby) is new copy with no legacy page behind it, so its anchor
+// is the readable #ruby — the same id in every language. Its UI names
+// follow the app's own strings.
 
 // Markdown marker, picked out in teal on the source side.
 function S({ children }) {
   return <b className="pc-md-sym">{children}</b>;
+}
+
+// Ruby as the app draws it: the reading set small above the base text.
+// <rp> keeps "漢字(kanji)" readable where ruby isn't supported.
+function R({ base, ruby }) {
+  return (
+    <ruby>
+      {base}
+      <rp>(</rp>
+      <rt>{ruby}</rt>
+      <rp>)</rp>
+    </ruby>
+  );
+}
+
+// Ruby markup on the source side: ｜base《reading》 with the marks in teal.
+function RS({ base, ruby, bar = "｜" }) {
+  return (
+    <>
+      <S>{bar}</S>
+      {base}
+      <S>《</S>
+      {ruby}
+      <S>》</S>
+    </>
+  );
+}
+
+// The app's ruby button, drawn the way the app draws it: a small "abc"
+// over an "A" set a little wide. Decorative: the words beside it name it.
+function RubyButton() {
+  return (
+    <span className="pc-md-rbtn" aria-hidden="true">
+      <span className="pc-md-rbtn-rt">abc</span>
+      <span className="pc-md-rbtn-rb pc-md-rbtn-wide">A</span>
+    </span>
+  );
 }
 
 function Demo({ src, out, labels = false }) {
@@ -64,6 +104,12 @@ const PARTS = [
     numeral: "III",
     title: "Garis horizontal",
     sample: "-----",
+  },
+  {
+    id: "ruby",
+    numeral: "IV",
+    title: "Rubi",
+    sample: "｜漢字《kanji》",
   },
 ];
 
@@ -361,6 +407,147 @@ export default function GuideMarkdownId() {
               src={<S>-----</S>}
               out={<hr className="pc-md-hr" />}
             />
+          </div>
+        </section>
+
+        {/* ——— IV. Rubi ——— */}
+        <section className="pc-part" aria-label="Rubi">
+          <PartHead part={PARTS[3]} />
+          <div className="pc-md-list">
+            <h3 className="pc-md-sub">Menambahkan rubi</h3>
+            <p className="pc-md-p">
+              Kamu bisa menambahkan cara baca atau arti singkat sebagai teks
+              kecil di atas sebuah kata. Teks kecil ini disebut rubi. Ketik
+              garis vertikal <b className="pc-md-sym">｜</b> diikuti teks yang
+              ingin kamu beri rubi, lalu tepat setelahnya, di dalam{" "}
+              <b className="pc-md-sym">《 》</b>, tulis teks yang akan tampil di
+              atasnya.
+            </p>
+            <Demo
+              labels
+              src={
+                <>
+                  Aku sedang belajar <RS base="漢字" ruby="kanji" />.{"\n"}Tiga
+                  hari di <RS base="東京" ruby="Tokyo" />
+                  {"\n"}Dia menghunus <RS base="pedang suci" ruby="Excalibur" />
+                  .
+                </>
+              }
+              out={
+                <>
+                  <p>
+                    Aku sedang belajar <R base="漢字" ruby="kanji" />.
+                  </p>
+                  <p>
+                    Tiga hari di <R base="東京" ruby="Tokyo" />
+                  </p>
+                  <p>
+                    Dia menghunus <R base="pedang suci" ruby="Excalibur" />.
+                  </p>
+                </>
+              }
+            />
+            <p className="pc-md-caption">
+              Rubi banyak dipakai dalam teks bahasa Jepang, jadi di sini 漢字
+              diberi cara baca Jepangnya. Dalam bahasa Mandarin dibaca hànzì,
+              dan dalam bahasa Korea, hanja.
+            </p>
+            <p className="pc-md-p pc-md-p-after">
+              Garis vertikalnya boleh lebar penuh{" "}
+              <b className="pc-md-sym">｜</b> atau setengah lebar{" "}
+              <b className="pc-md-sym">|</b>.
+            </p>
+
+            <h3 className="pc-md-sub">Lewat toolbar</h3>
+            <p className="pc-md-p">
+              Di baris toolbar yang berisi B, I, dan U, ketuk tombol{" "}
+              <b className="pc-md-sym">⋯</b> di ujung kanan untuk memunculkan
+              tombol{" "}
+              <span className="pc-md-nobr">
+                rubi
+                <RubyButton />.
+              </span>{" "}
+              Pilih teks, lalu ketuk tombol rubi: teks yang dipilih berubah
+              menjadi <span className="pc-md-sample">｜漢字《》</span> dan
+              kursor berpindah ke dalam <b className="pc-md-sym">《 》</b>.
+              Tinggal ketik teks yang akan tampil di atasnya.
+            </p>
+            <p className="pc-md-p">
+              Jika kamu mengetuk tombol rubi tanpa memilih teks,{" "}
+              <span className="pc-md-sample">｜《》</span> akan disisipkan dan
+              kursor berada tepat setelah&nbsp;<b className="pc-md-sym">｜</b>.
+            </p>
+
+            <h3 className="pc-md-sub">Menggabungkan rubi dengan format</h3>
+            <p className="pc-md-p">
+              Untuk memformat rubi, apit seluruh notasi rubi dengan simbol
+              format. Simbol format yang ditulis di dalamnya tidak diterapkan
+              dan tampil sebagai karakter biasa.
+            </p>
+            <Demo
+              src={
+                <>
+                  Aku sedang belajar <S>**</S>
+                  <RS base="漢字" ruby="kanji" />
+                  <S>**</S>.{"\n"}Tiga hari di <S>==</S>
+                  <RS base="東京" ruby="Tokyo" />
+                  <S>==</S>
+                </>
+              }
+              out={
+                <>
+                  <p>
+                    Aku sedang belajar{" "}
+                    <strong>
+                      <R base="漢字" ruby="kanji" />
+                    </strong>
+                    .
+                  </p>
+                  <p>
+                    Tiga hari di{" "}
+                    <mark>
+                      <R base="東京" ruby="Tokyo" />
+                    </mark>
+                  </p>
+                </>
+              }
+            />
+
+            <h3 className="pc-md-sub">❌ Jangan lakukan ini</h3>
+            <p className="pc-md-p">
+              Rubi tidak akan tampil jika garis vertikalnya tidak ditulis, atau
+              jika ada spasi tepat setelah <b className="pc-md-sym">｜</b> atau
+              tepat sebelum <b className="pc-md-sym">《</b>. Notasi rubi harus
+              ditulis dalam satu baris: teks yang diberi rubi maksimal 20
+              karakter, dan rubinya maksimal 50 karakter.
+            </p>
+            <Demo
+              src={
+                <>
+                  漢字<S>《</S>kanji<S>》</S> ❌{"\n"}
+                  <S>｜</S> 漢字<S>《</S>kanji<S>》</S> ❌{"\n"}
+                  <S>｜</S>漢字 <S>《</S>kanji<S>》</S> ❌
+                </>
+              }
+            />
+
+            <div className="pc-note pc-md-note">
+              <span className="pc-note-emoji" aria-hidden="true">
+                💡
+              </span>
+              <div>
+                <p>
+                  Jika tidak ingin menampilkan rubi, matikan{" "}
+                  <code>Teks Rubi</code> di <code>Menu utama</code> &gt;{" "}
+                  <code>Pengaturan</code> &gt; <code>Preferensi</code>.
+                  Simbolnya akan tampil persis seperti yang kamu ketik.
+                </p>
+                <p>
+                  Tulisan yang berisi rubi memakai spasi baris “Renggang” dalam
+                  mode baca, meskipun kamu memilih “Rapat”.
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 
